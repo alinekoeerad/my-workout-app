@@ -1,0 +1,112 @@
+{
+  "program_info": {
+    "name": "Complete Fiber Annihilation - 4-Day Split",
+    "version": "1.0",
+    "author": "AI Coach",
+    "description": "High-volume 4-day hypertrophy split targeting every muscle head and fiber angle using heavy compound-to-isolation supersets."
+  },
+  "days": {
+    "day1": {
+      "title": "Day 1: Chest & Triceps (Total Fiber Destruction)",
+      "parts": [
+        {
+          "title": "🏋️‍♂️ Part 1: Chest (All 3 Heads & Full Contraction)",
+          "exercises": [
+            { "code": "1a", "name_en": "Incline Dumbbell Press", "name_fa": "پرس بالاسینه دمبل (شیب ۳۰ درجه)", "sets": 4, "reps": "8-10", "rest": 0, "note": "سوپرست بالاسینه؛ سنگین و کنترل‌شده، بلافاصله سراغ حرکت بعد برو.", "ai_query": "Incline dumbbell press form" },
+            { "code": "1b", "name_en": "Low-to-High Cable Fly", "name_fa": "کراس‌اور از پایین به بالا", "sets": 4, "reps": "12-15", "rest": 120, "note": "مکث ۱ ثانیه‌ای در اوج انقباض برای سوزش کامل بالاسینه.", "ai_query": "Low to high cable fly" },
+            { "code": "2a", "name_en": "Barbell Flat Bench Press", "name_fa": "پرس سینه هالتر تخت", "sets": 4, "reps": "8-10", "rest": 0, "note": "سوپرست میانه سینه؛ تمرکز روی فشار سنگین و حفظ فرم صحیح.", "ai_query": "Barbell flat bench press form" },
+            { "code": "2b", "name_en": "Pec Deck Machine", "name_fa": "پروانه دستگاه (پک‌دک)", "sets": 4, "reps": "12-15", "rest": 120, "note": "تنش مداوم روی میانه سینه تا مرز ناتوانی.", "ai_query": "Pec deck machine form" },
+            { "code": "3", "name_en": "Chest Dips (Leaning Forward)", "name_fa": "پارالل متمایل به جلو (زیرسینه)", "sets": 3, "reps": "10-12", "rest": 90, "note": "بالاتنه کمی متمایل به جلو برای درگیری حداکثری زیرسینه.", "ai_query": "Chest dips leaning forward" },
+            { "code": "4", "name_en": "Single-Arm Cross-Body Cable Fly", "name_fa": "فلای تک‌دست سیم‌کش (عبور از خط وسط)", "sets": 3, "reps": "12-15", "rest": 60, "note": "دست را از محور میانی بدن عبور بده تا کل فیبرهای سینه کامل منقبض شوند.", "ai_query": "Single arm cross body cable fly" }
+          ]
+        },
+        {
+          "title": "💪 Part 2: Triceps (Long, Lateral & Medial Heads)",
+          "exercises": [
+            { "code": "5a", "name_en": "EZ-Bar Skull Crushers", "name_fa": "پشت‌بازو هالتر خوابیده (جمجمه‌شکن)", "sets": 3, "reps": "8-10", "rest": 0, "note": "سوپرست سر دراز پشت‌بازو؛ آرنج‌ها ثابت و کنترل‌شده.", "ai_query": "EZ bar skull crushers form" },
+            { "code": "5b", "name_en": "Katana Cable Tricep Extension", "name_fa": "پشت‌بازو کاتانا (سیم‌کش ضربدری بالای سر)", "sets": 3, "reps": "10-12", "rest": 90, "note": "کشش حداکثری سر دراز پشت‌بازو بدون فشار اضافه به آرنج.", "ai_query": "Katana cable tricep extension" },
+            { "code": "6", "name_en": "Rope Tricep Pushdown", "name_fa": "پشت‌بازو سیم‌کش طنابی", "sets": 3, "reps": "12-15", "rest": 60, "note": "در پایین حرکت طناب را به طرفین باز کن برای درگیری سر جانبی.", "ai_query": "Rope tricep pushdown" },
+            { "code": "7", "name_en": "Reverse-Grip Cable Pushdown", "name_fa": "پشت‌بازو سیم‌کش مچ برعکس", "sets": 3, "reps": "12-15", "rest": 60, "note": "تمرکز مستقیم روی سر میانی پشت‌بازو؛ ست آخر را دراپ‌ست بزن.", "ai_query": "Reverse grip cable tricep pushdown" }
+          ]
+        }
+      ]
+    },
+    "day2": {
+      "title": "Day 2: Back, Biceps & Forearms (Width, Thickness & Peak)",
+      "parts": [
+        {
+          "title": "🦅 Part 1: Back (Lats, Mid-Back & Lower Back)",
+          "exercises": [
+            { "code": "1a", "name_en": "Wide-Grip Pull-Ups", "name_fa": "بارفیکس دست باز", "sets": 4, "reps": "8-10", "rest": 0, "note": "سوپرست پهنای پشت و گرد بزرگ؛ در صورت نیاز با دستگاه کمکی یا وزنه.", "ai_query": "Wide grip pull ups form" },
+            { "code": "1b", "name_en": "Wide-Grip Lat Pulldown", "name_fa": "لت از بالا دست باز", "sets": 4, "reps": "10-12", "rest": 120, "note": "کشش کامل از آرنج به سمت پایین و تمرکز روی لت.", "ai_query": "Wide grip lat pulldown" },
+            { "code": "2a", "name_en": "Barbell Bent-Over Row", "name_fa": "زیربغل هالتر خم", "sets": 4, "reps": "8-10", "rest": 0, "note": "سوپرست ضخامت، کول میانی و متوازی‌الاضلاع؛ کمر کاملاً صاف.", "ai_query": "Barbell bent over row form" },
+            { "code": "2b", "name_en": "Wide-Grip Seated Cable Row", "name_fa": "زیربغل قایقی دست باز (به سمت سینه)", "sets": 4, "reps": "10-12", "rest": 120, "note": "مکث ۱ ثانیه‌ای با جمع کردن کتف‌ها در انتهای حرکت.", "ai_query": "Wide grip seated cable row" },
+            { "code": "3", "name_en": "Single-Arm Iliac Lat Pulldown", "name_fa": "ایلیاک پول‌داون تک‌دست (فیبر پایینی لت)", "sets": 3, "reps": "10-12", "rest": 90, "note": "روی زانو بشین و آرنج را به سمت لگن بکش تا بخش پایینی لت ایزوله شود.", "ai_query": "Single arm iliac lat pulldown" },
+            { "code": "4", "name_en": "Straight-Arm Cable Pullover", "name_fa": "پول‌اور سیم‌کش دست صاف", "sets": 3, "reps": "12-15", "rest": 60, "note": "کشش کامل فیبرهای پشت؛ ست آخر را دراپ‌ست بزن.", "ai_query": "Straight arm cable pullover" },
+            { "code": "5", "name_en": "Weighted Back Extension", "name_fa": "فیله کمر با وزنه", "sets": 3, "reps": "12-15", "rest": 60, "note": "تقویت ستون فقرات و فیله کمر با حرکت کنترل‌شده.", "ai_query": "Weighted back extension" }
+          ]
+        },
+        {
+          "title": "💪 Part 2: Biceps & Forearms (Long, Short & Brachialis)",
+          "exercises": [
+            { "code": "6a", "name_en": "Incline Dumbbell Curl", "name_fa": "جلوبازو دمبل میز شیب‌دار", "sets": 3, "reps": "10-12", "rest": 0, "note": "سوپرست سر دراز جلوبازو (پیک بازو)؛ آرنج‌ها عقب‌تر از بدن.", "ai_query": "Incline dumbbell curl form" },
+            { "code": "6b", "name_en": "Bayesian Cable Curl", "name_fa": "جلوبازو بایان‌ (سیم‌کش از پشت)", "sets": 3, "reps": "12-15", "rest": 90, "note": "تنش مداوم در حالت کشش کامل روی سر دراز جلوبازو.", "ai_query": "Bayesian cable curl" },
+            { "code": "7", "name_en": "EZ-Bar Preacher Curl", "name_fa": "جلوبازو لاری هالتر خم", "sets": 3, "reps": "10-12", "rest": 60, "note": "ایزوله کردن کامل سر کوتاه جلوبازو بدون تقلب.", "ai_query": "EZ bar preacher curl" },
+            { "code": "8", "name_en": "Zottman Curl", "name_fa": "جلوبازو زاتمن (براکیالیس و ساعد)", "sets": 3, "reps": "10-12", "rest": 60, "note": "بالا آوردن با مچ صاف و پایین آوردن آرام با مچ برعکس برای براکیالیس و ساعد.", "ai_query": "Zottman curl form" }
+          ]
+        }
+      ]
+    },
+    "day3": {
+      "title": "Day 3: Legs (Complete Lower Body Annihilation)",
+      "parts": [
+        {
+          "title": "🦵 Part 1: Quads & Glutes",
+          "exercises": [
+            { "code": "1a", "name_en": "Barbell Back Squat / Hack Squat", "name_fa": "اسکات هالتر (یا هاک اسکات دستگاه)", "sets": 4, "reps": "6-8", "rest": 0, "note": "سوپرست چهارسر و راست رانی؛ سنگین و با دامنه کامل.", "ai_query": "Barbell back squat form" },
+            { "code": "1b", "name_en": "Leg Extension", "name_fa": "جلوپا دستگاه", "sets": 4, "reps": "12-15", "rest": 150, "note": "مکث ۱ ثانیه‌ای در بالا برای سوزش کامل راست رانی.", "ai_query": "Leg extension form" },
+            { "code": "2a", "name_en": "Heavy Leg Press", "name_fa": "پرس پا دستگاه", "sets": 3, "reps": "10-12", "rest": 0, "note": "سوپرست حجم چهارسر و سرینی؛ زانوها را در بالا قفل نکن.", "ai_query": "Heavy leg press form" },
+            { "code": "2b", "name_en": "Dumbbell Bulgarian Split Squat", "name_fa": "لانگز بلغاری با دمبل", "sets": 3, "reps": "10 (each)", "rest": 120, "note": "۱۰ تکرار برای هر پا؛ فشار بی‌رحمانه روی باسن و چهارسر.", "ai_query": "Dumbbell bulgarian split squat" }
+          ]
+        },
+        {
+          "title": "🍑 Part 2: Hamstrings, Adductors/Abductors & Calves",
+          "exercises": [
+            { "code": "3a", "name_en": "Barbell Romanian Deadlift", "name_fa": "ددلیفت رومانیایی هالتر", "sets": 4, "reps": "8-10", "rest": 0, "note": "سوپرست همسترینگ؛ کشش عمیق در بخش بالایی پشت پا.", "ai_query": "Barbell RDL form" },
+            { "code": "3b", "name_en": "Seated Leg Curl", "name_fa": "پشت پا دستگاه نشسته", "sets": 4, "reps": "12-15", "rest": 120, "note": "بهترین زاویه برای انقباض کامل همسترینگ؛ کنترل در برگشت.", "ai_query": "Seated leg curl" },
+            { "code": "4a", "name_en": "Hip Adduction Machine", "name_fa": "خیاطه داخل ران دستگاه", "sets": 3, "reps": "12-15", "rest": 0, "note": "سوپرست داخل و خارج ران برای پر کردن حجم کلی پا.", "ai_query": "Hip adduction machine" },
+            { "code": "4b", "name_en": "Hip Abduction Machine", "name_fa": "خیاطه خارج ران دستگاه", "sets": 3, "reps": "12-15", "rest": 60, "note": "تمرکز روی سرینی میانی و کوچک.", "ai_query": "Hip abduction machine" },
+            { "code": "5a", "name_en": "Standing Calf Raise", "name_fa": "ساق پا ایستاده", "sets": 4, "reps": "15-20", "rest": 0, "note": "سوپرست دوقلو و نعلی ساق؛ ۲ ثانیه مکث در پایین و بالا.", "ai_query": "Standing calf raise" },
+            { "code": "5b", "name_en": "Seated Calf Raise", "name_fa": "ساق پا نشسته", "sets": 4, "reps": "15-20", "rest": 60, "note": "درگیری کامل عضله نعلی ساق پا تا سوزش مطلق.", "ai_query": "Seated calf raise" }
+          ]
+        }
+      ]
+    },
+    "day4": {
+      "title": "Day 4: Shoulders, Traps & Core (3D Delts & Abs)",
+      "parts": [
+        {
+          "title": "💣 Part 1: 3D Delts & Traps",
+          "exercises": [
+            { "code": "1a", "name_en": "Seated Dumbbell Shoulder Press", "name_fa": "پرس سرشانه دمبل نشسته", "sets": 4, "reps": "8-10", "rest": 0, "note": "سوپرست دلتوئید قدامی؛ تکیه‌گاه در زاویه ۷۵ درجه برای ایمنی شانه.", "ai_query": "Seated dumbbell shoulder press" },
+            { "code": "1b", "name_en": "Cable / Plate Front Raise", "name_fa": "نشر جلو سیم‌کش یا صفحه", "sets": 4, "reps": "12-15", "rest": 120, "note": "بالا آوردن کنترل‌شده تا سطح شانه بدون تاب دادن کمر.", "ai_query": "Cable front raise" },
+            { "code": "2a", "name_en": "Dumbbell Lateral Raise", "name_fa": "نشر جانب دمبل", "sets": 4, "reps": "12-15", "rest": 0, "note": "سوپرست دلتوئید میانی؛ ست آخر را دراپ‌ست بزن.", "ai_query": "Dumbbell lateral raise form" },
+            { "code": "2b", "name_en": "Behind-the-Back Cable Lateral Raise", "name_fa": "نشر جانب سیم‌کش از پشت بدن", "sets": 4, "reps": "12-15", "rest": 90, "note": "تنش دائمی روی بخش کناری شانه از سانتی‌متر اول حرکت.", "ai_query": "Behind the back cable lateral raise" },
+            { "code": "3a", "name_en": "Reverse Pec Deck", "name_fa": "بک‌دک (قفسه معکوس)", "sets": 4, "reps": "12-15", "rest": 0, "note": "سوپرست دلتوئید خلفی و کول پایینی.", "ai_query": "Reverse pec deck form" },
+            { "code": "3b", "name_en": "Face Pulls", "name_fa": "فیس‌پول سیم‌کش", "sets": 4, "reps": "15", "rest": 90, "note": "چرخش خارجی شانه در انتهای حرکت برای سلامت روتاتور کاف.", "ai_query": "Face pulls form" },
+            { "code": "4", "name_en": "Heavy Barbell Shrugs", "name_fa": "شراگ هالتر سنگین", "sets": 4, "reps": "10-12", "rest": 60, "note": "۲ ثانیه مکث در بالای حرکت برای کول بالایی.", "ai_query": "Barbell shrugs form" }
+          ]
+        },
+        {
+          "title": "🧱 Part 2: Core & Obliques",
+          "exercises": [
+            { "code": "5a", "name_en": "Hanging Leg Raise", "name_fa": "زیرشکم خلبانی", "sets": 4, "reps": "12-15", "rest": 0, "note": "سوپرست راست شکمی؛ بدون تاب خوردن و با چرخش لگن به بالا.", "ai_query": "Hanging leg raise form" },
+            { "code": "5b", "name_en": "Kneeling Cable Crunch", "name_fa": "کرانچ سیم‌کش", "sets": 4, "reps": "12-15", "rest": 60, "note": "ستون فقرات را گرد کن و با انقباض شکم پایین بیا.", "ai_query": "Kneeling cable crunch" },
+            { "code": "6a", "name_en": "Cable Woodchopper", "name_fa": "چوب‌شکن سیم‌کش (پهلو)", "sets": 3, "reps": "12 (each)", "rest": 0, "note": "سوپرست مورب‌ها و عرضی شکم؛ ۱۲ تکرار هر سمت.", "ai_query": "Cable woodchopper" },
+            { "code": "6b", "name_en": "Plank", "name_fa": "پلانک", "sets": 3, "reps": "45s", "rest": 60, "note": "انقباض کامل شکم و باسن تا پایان ۴۵ ثانیه.", "ai_query": "Plank form" }
+          ]
+        }
+      ]
+    }
+  }
+}
