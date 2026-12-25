@@ -43,14 +43,14 @@
                 <button type="button" class="nav-tab" id="nav-btn-programs" onclick="app.navigateTo('programs')">برنامه‌ها 📋</button>
                 <button type="button" class="nav-tab" id="nav-btn-assessment" onclick="app.navigateTo('assessment')">ارزیابی</button>
                 <button type="button" class="nav-tab" id="nav-btn-profile" onclick="app.navigateTo('profile')">پروفایل</button>
-                <div id="dynamic-workout-days" class="dynamic-days-container" style="display:inline-flex; gap:4px;"></div>
+                <div id="dynamic-workout-days" class="dynamic-days-container"></div>
             </nav>
         </div>
     </header>
 
     <!-- Main Dynamic Application Container -->
     <main id="app-container" class="main-wrapper">
-        <div style="text-align:center; margin-top:60px; color:var(--text-secondary); font-size: 0.9rem;">
+        <div class="app-loading-msg">
             در حال بارگذاری سیستم...
         </div>
     </main>
@@ -60,13 +60,13 @@
 
     <!-- Minimal Settings Modal -->
     <div class="settings-modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-        <h3 id="settingsTitle" style="font-size:1.1rem; margin:0 0 6px 0;">تنظیمات هوش مصنوعی</h3>
-        <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0 0 14px 0;">
+        <h3 id="settingsTitle" class="modal-title">تنظیمات هوش مصنوعی</h3>
+        <p class="modal-subtitle">
             کلید API اختصاصی خود را از Google AI Studio وارد کنید:
         </p>
         <input type="password" id="apiKeyInput" placeholder="Gemini API Key" autocomplete="off" dir="ltr">
         
-        <div id="aiModelStatus" style="font-size: 0.76rem; color: var(--accent); margin: -6px 0 14px 0; font-family: var(--font-mono); direction: ltr; text-align: left; display: none;"></div>
+        <div id="aiModelStatus" class="ai-model-status"></div>
         
         <button type="button" id="saveApiKeyBtn" onclick="app.saveApiKey()" class="save-btn">ذخیره و بررسی اتصال</button>
         <button type="button" onclick="app.toggleSettings()" class="close-btn">بستن</button>
@@ -74,9 +74,9 @@
 
     <!-- Celebration Modal -->
     <div class="celebration-modal" id="celebrationModal" role="dialog" aria-modal="true">
-        <div style="font-size: 2.8rem; margin-bottom: 8px;">✓</div>
-        <h2 style="margin: 0 0 6px 0; font-size: 1.25rem;">جلسه تمرینی تکمیل شد</h2>
-        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 20px;">
+        <div class="celebration-check">✓</div>
+        <h2 class="celebration-title">جلسه تمرینی تکمیل شد</h2>
+        <p class="celebration-desc">
             تمام حرکات و ست‌های این روز با موفقیت انجام و ثبت شدند.
         </p>
         <button type="button" onclick="app.closeCelebration()" class="save-btn">اتمام و ثبت روز</button>
@@ -87,18 +87,18 @@
         <div class="modal-top-bar">
             <div>
                 <span class="swap-kicker">جایگزین فوری و بیومکانیکال</span>
-                <h3 id="swapTitle" style="font-size:1.08rem; margin:2px 0 0 0;">دستگاه اشغاله؟ جایگزین کن 🔄</h3>
+                <h3 id="swapTitle" class="swap-modal-title">دستگاه اشغاله؟ جایگزین کن 🔄</h3>
             </div>
             <button type="button" class="modal-close-x" onclick="app.closeAllModals()" aria-label="بستن">×</button>
         </div>
         
         <div class="swap-current-box" id="swapCurrentBox">
-            <span style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">حرکت فعلی در برنامه:</span>
-            <div id="swapCurrentName" style="font-weight:800; font-size:0.98rem; color:var(--text-primary); margin-top:2px;">—</div>
-            <div id="swapCurrentEn" style="font-size:0.78rem; color:var(--text-muted); font-family:var(--font-mono); direction:ltr; text-align:right;">—</div>
+            <span class="swap-current-label">حرکت فعلی در برنامه:</span>
+            <div id="swapCurrentName" class="swap-current-name">—</div>
+            <div id="swapCurrentEn" class="swap-current-en">—</div>
         </div>
 
-        <div style="margin: 10px 0 6px 0; font-size: 0.78rem; color: var(--text-secondary); font-weight:700;">
+        <div class="swap-prompt-label">
             یک حرکت جایگزین با الگوی حرکتی مشابه انتخاب کنید:
         </div>
 
@@ -106,7 +106,7 @@
             <!-- Dynamically populated alternative options -->
         </div>
 
-        <div class="swap-revert-wrapper" id="swapRevertWrapper" style="display:none; margin-top:10px;">
+        <div class="swap-revert-wrapper" id="swapRevertWrapper">
             <button type="button" class="btn-swap-revert" id="swapRevertBtn">
                 ↺ بازگشت به حرکت اصلی برنامه
             </button>
@@ -144,7 +144,7 @@
         </div>
         
         <button type="button" class="chat-btn" onclick="app.toggleChat()" aria-label="گفتگو با مربی">
-            <span style="font-size: 1.2rem;">✦</span>
+            <span class="chat-btn-icon">✦</span>
         </button>
     </div>
 

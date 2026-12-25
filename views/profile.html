@@ -1,22 +1,22 @@
 <div class="day-section active">
     
-    <div id="profile-empty-state" class="auth-container" style="display: none;">
-        <h2 style="color:var(--accent);">پروفایل شما هنوز تکمیل نشده!</h2>
-        <p style="color:var(--text-secondary);">برای مشاهده اطلاعات بدنی و رکوردهایتان، ابتدا فرم ارزیابی را پر کنید.</p>
-        <button onclick="app.navigateTo('assessment')" class="btn-primary">📋 رفتن به فرم ارزیابی</button>
+    <div id="profile-empty-state" class="auth-container is-hidden">
+        <h2 class="profile-empty-title">پروفایل شما هنوز تکمیل نشده!</h2>
+        <p class="profile-empty-desc">برای مشاهده اطلاعات بدنی و رکوردهایتان، ابتدا فرم ارزیابی را پر کنید.</p>
+        <button type="button" onclick="app.navigateTo('assessment')" class="btn-primary">📋 رفتن به فرم ارزیابی</button>
     </div>
 
     <div id="profile-content">
-        <div class="day-header" style="margin-bottom:16px;"><h2>👤 پروفایل فیزیکی من</h2></div>
+        <div class="day-header profile-header"><h2>👤 پروفایل فیزیکی من</h2></div>
         
-        <div class="ex-card" style="cursor:default; transform:none; filter:none; opacity:1; margin-bottom:16px; border:1px solid rgba(249, 115, 22, 0.25); background:var(--bg-card);">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div class="ex-card profile-program-card">
+            <div class="profile-program-row">
                 <div>
-                    <span style="font-size:0.75rem; color:var(--accent); font-weight:800; letter-spacing:0.5px;">🏋️ برنامه تمرینی فعال:</span>
-                    <h3 id="profile-active-program-name" style="margin:4px 0; font-size:1.05rem; font-weight:800; color:var(--text-primary);">—</h3>
-                    <p id="profile-active-program-desc" style="margin:0; font-size:0.82rem; color:var(--text-secondary); max-width:560px;">—</p>
+                    <span class="profile-program-kicker">🏋️ برنامه تمرینی فعال:</span>
+                    <h3 id="profile-active-program-name" class="profile-program-name">—</h3>
+                    <p id="profile-active-program-desc" class="profile-program-desc">—</p>
                 </div>
-                <button type="button" onclick="app.navigateTo('programs')" class="save-btn" style="width:auto; padding:8px 16px; font-size:0.84rem; background:var(--accent); color:#ffffff; border-radius:var(--radius-sm);">
+                <button type="button" onclick="app.navigateTo('programs')" class="save-btn profile-change-prog-btn">
                     🔄 تغییر برنامه
                 </button>
             </div>
@@ -128,45 +128,45 @@
                 </div>
                 <div class="chart-insight-tile">
                     <span class="chart-insight-label">پیشنهاد اضافه بار بعدی:</span>
-                    <strong class="chart-insight-val" id="chartOverloadNext" style="color:var(--accent);">—</strong>
+                    <strong class="chart-insight-val chart-overload-accent" id="chartOverloadNext">—</strong>
                 </div>
             </div>
         </div>
 
         <div class="grid-container">
             
-            <div class="ex-card" style="cursor:default; transform:none; filter:none; opacity:1;">
+            <div class="ex-card">
                 <h3 class="profile-card-header">📊 اطلاعات پایه</h3>
-                <div style="margin-top:10px;">
-                    <div class="profile-row"><span style="color:var(--text-secondary);">سن:</span> <strong id="val-age">-</strong></div>
-                    <div class="profile-row"><span style="color:var(--text-secondary);">وزن:</span> <strong id="val-weight">-</strong></div>
-                    <div class="profile-row"><span style="color:var(--text-secondary);">قد:</span> <strong id="val-height">-</strong></div>
-                    <div class="profile-row"><span style="color:var(--text-secondary);">وضعیت تغذیه:</span> <strong id="val-diet">-</strong></div>
+                <div class="profile-card-body">
+                    <div class="profile-row"><span class="profile-row-label">سن:</span> <strong id="val-age">-</strong></div>
+                    <div class="profile-row"><span class="profile-row-label">وزن:</span> <strong id="val-weight">-</strong></div>
+                    <div class="profile-row"><span class="profile-row-label">قد:</span> <strong id="val-height">-</strong></div>
+                    <div class="profile-row"><span class="profile-row-label">وضعیت تغذیه:</span> <strong id="val-diet">-</strong></div>
                 </div>
             </div>
 
-            <div class="ex-card" style="cursor:default; transform:none; filter:none; opacity:1;">
+            <div class="ex-card">
                 <h3 class="profile-card-header">💪 رکوردهای قدرت</h3>
-                <div style="margin-top:10px;">
-                    <div class="profile-row"><span style="color:var(--text-secondary);">اسکات:</span> <strong id="val-squat">-</strong></div>
-                    <div class="profile-row"><span style="color:var(--text-secondary);">ددلیفت:</span> <strong id="val-deadlift">-</strong></div>
-                    <div class="profile-row"><span style="color:var(--text-secondary);">پرس سینه:</span> <strong id="val-bench">-</strong></div>
-                    <hr style="border: 0; border-top: 1px dashed var(--border-hairline); margin: 10px 0;">
-                    <div class="profile-row"><span style="color:var(--text-secondary);">بارفیکس:</span> <strong id="val-pullups">-</strong></div>
-                    <div class="profile-row"><span style="color:var(--text-secondary);">شنا سوئدی:</span> <strong id="val-pushups">-</strong></div>
-                    <div class="profile-row"><span style="color:var(--text-secondary);">پلانک:</span> <strong id="val-plank">-</strong></div>
+                <div class="profile-card-body">
+                    <div class="profile-row"><span class="profile-row-label">اسکات:</span> <strong id="val-squat">-</strong></div>
+                    <div class="profile-row"><span class="profile-row-label">ددلیفت:</span> <strong id="val-deadlift">-</strong></div>
+                    <div class="profile-row"><span class="profile-row-label">پرس سینه:</span> <strong id="val-bench">-</strong></div>
+                    <hr class="profile-divider">
+                    <div class="profile-row"><span class="profile-row-label">بارفیکس:</span> <strong id="val-pullups">-</strong></div>
+                    <div class="profile-row"><span class="profile-row-label">شنا سوئدی:</span> <strong id="val-pushups">-</strong></div>
+                    <div class="profile-row"><span class="profile-row-label">پلانک:</span> <strong id="val-plank">-</strong></div>
                 </div>
             </div>
 
-            <div class="ex-card" style="cursor:default; transform:none; filter:none; opacity:1;">
+            <div class="ex-card">
                 <h3 class="profile-card-header">🩺 ریکاوری و مفاصل</h3>
-                <div style="margin-top:10px;">
-                    <div class="profile-row"><span style="color:var(--text-secondary);">خواب مفید:</span> <strong id="val-sleep">-</strong></div>
-                    <div class="profile-row"><span style="color:var(--text-secondary);">عضله دیررشد:</span> <strong id="val-stubborn">-</strong></div>
-                    <div class="profile-row"><span style="color:var(--text-secondary);">موبیلیتی همسترینگ:</span> <strong id="val-hamstring">-</strong></div>
-                    <div style="display:flex; flex-direction:column; margin-top:8px;">
-                        <span style="color:var(--text-secondary);">سابقه آسیب یا درد:</span> 
-                        <strong id="val-injury" style="font-size:0.9rem;">ندارد</strong>
+                <div class="profile-card-body">
+                    <div class="profile-row"><span class="profile-row-label">خواب مفید:</span> <strong id="val-sleep">-</strong></div>
+                    <div class="profile-row"><span class="profile-row-label">عضله دیررشد:</span> <strong id="val-stubborn">-</strong></div>
+                    <div class="profile-row"><span class="profile-row-label">موبیلیتی همسترینگ:</span> <strong id="val-hamstring">-</strong></div>
+                    <div class="profile-injury-block">
+                        <span class="profile-row-label">سابقه آسیب یا درد:</span> 
+                        <strong id="val-injury" class="profile-injury-val">ندارد</strong>
                     </div>
                 </div>
             </div>

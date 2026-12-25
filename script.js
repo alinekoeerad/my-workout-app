@@ -2831,11 +2831,15 @@ const app = {
         if (!loginForm || !signupForm) return;
 
         if (type === 'login') {
+            loginForm.classList.remove('is-hidden');
+            signupForm.classList.add('is-hidden');
             loginForm.style.display = 'block';
             signupForm.style.display = 'none';
             loginTab.classList.add('active');
             signupTab.classList.remove('active');
         } else {
+            loginForm.classList.add('is-hidden');
+            signupForm.classList.remove('is-hidden');
             loginForm.style.display = 'none';
             signupForm.style.display = 'block';
             signupTab.classList.add('active');

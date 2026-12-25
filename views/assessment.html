@@ -2,7 +2,7 @@
     
     <div class="day-header">
         <h2>📋 فرم ارزیابی فیزیکی</h2>
-        <p style="color:var(--text-secondary); font-size: 0.9rem; margin-top: 5px;">
+        <p class="assessment-intro">
             این اطلاعات به مربی هوش مصنوعی کمک می‌کند تا برنامه‌ها و مشاوره‌ها را دقیقاً بر اساس بیومکانیک بدن شما شخصی‌سازی کند.
         </p>
     </div>
@@ -10,75 +10,75 @@
     <form id="assessmentForm" onsubmit="app.submitAssessment(event)">
         
         <div class="ex-card">
-            <h3 style="color:var(--accent); margin-top:0; border-bottom:1px solid var(--border-hairline); padding-bottom:10px;">👤 اطلاعات فیزیکی پایه</h3>
+            <h3 class="assessment-card-title">👤 اطلاعات فیزیکی پایه</h3>
             
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">سن شما چقدر است؟ (سال)</label>
-                <input type="number" name="age" class="glass-input" placeholder="مثال: 25" min="10" max="100" required>
+            <div class="assessment-field">
+                <label for="assess-age" class="assessment-label">سن شما چقدر است؟ (سال)</label>
+                <input type="number" id="assess-age" name="age" class="glass-input" placeholder="مثال: 25" min="10" max="100" required>
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">وزن فعلی شما؟ (کیلوگرم)</label>
-                <input type="number" name="weight" class="glass-input" placeholder="مثال: 83" min="0" step="0.5" required>
+            <div class="assessment-field">
+                <label for="assess-weight" class="assessment-label">وزن فعلی شما؟ (کیلوگرم)</label>
+                <input type="number" id="assess-weight" name="weight" class="glass-input" placeholder="مثال: 83" min="0" step="0.5" required>
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">قد شما؟ (سانتی‌متر)</label>
-                <input type="number" name="height" class="glass-input" placeholder="مثال: 178" min="0" required>
+            <div class="assessment-field">
+                <label for="assess-height" class="assessment-label">قد شما؟ (سانتی‌متر)</label>
+                <input type="number" id="assess-height" name="height" class="glass-input" placeholder="مثال: 178" min="0" required>
             </div>
         </div>
 
         <div class="ex-card">
-            <h3 style="color:var(--accent); margin-top:0; border-bottom:1px solid var(--border-hairline); padding-bottom:10px;">🏋️‍♂️ قدرت بنیادی (وزن بدن)</h3>
-            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom: 10px;">رکوردهای خود را تا مرز ناتوانی و با فرم کاملاً صحیح وارد کنید.</p>
+            <h3 class="assessment-card-title">🏋️‍♂️ قدرت بنیادی (وزن بدن)</h3>
+            <p class="assessment-card-hint">رکوردهای خود را تا مرز ناتوانی و با فرم کاملاً صحیح وارد کنید.</p>
             
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">حداکثر تعداد بارفیکس استاندارد؟</label>
-                <input type="number" name="max_pullups" class="glass-input" placeholder="تکرار" min="0">
+            <div class="assessment-field">
+                <label for="assess-pullups" class="assessment-label">حداکثر تعداد بارفیکس استاندارد؟</label>
+                <input type="number" id="assess-pullups" name="max_pullups" class="glass-input" placeholder="تکرار" min="0">
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">حداکثر تعداد شنا سوئدی؟</label>
-                <input type="number" name="max_pushups" class="glass-input" placeholder="تکرار" min="0">
+            <div class="assessment-field">
+                <label for="assess-pushups" class="assessment-label">حداکثر تعداد شنا سوئدی؟</label>
+                <input type="number" id="assess-pushups" name="max_pushups" class="glass-input" placeholder="تکرار" min="0">
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">حداکثر تعداد پارالل (Dips)؟</label>
-                <input type="number" name="max_dips" class="glass-input" placeholder="تکرار" min="0">
+            <div class="assessment-field">
+                <label for="assess-dips" class="assessment-label">حداکثر تعداد پارالل (Dips)؟</label>
+                <input type="number" id="assess-dips" name="max_dips" class="glass-input" placeholder="تکرار" min="0">
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">حداکثر زمان نگه داشتن پلانک؟ (ثانیه)</label>
-                <input type="number" name="max_plank_time" class="glass-input" placeholder="مثال: 60" min="0">
+            <div class="assessment-field">
+                <label for="assess-plank" class="assessment-label">حداکثر زمان نگه داشتن پلانک؟ (ثانیه)</label>
+                <input type="number" id="assess-plank" name="max_plank_time" class="glass-input" placeholder="مثال: 60" min="0">
             </div>
         </div>
 
         <div class="ex-card">
-            <h3 style="color:var(--accent); margin-top:0; border-bottom:1px solid var(--border-hairline); padding-bottom:10px;">🔥 رکوردهای قدرت مطلق</h3>
+            <h3 class="assessment-card-title">🔥 رکوردهای قدرت مطلق</h3>
             
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">رکورد اسکات هالتر؟ (kg)</label>
-                <input type="number" name="record_squat" class="glass-input" placeholder="کیلوگرم" min="0" step="0.5">
+            <div class="assessment-field">
+                <label for="assess-squat" class="assessment-label">رکورد اسکات هالتر؟ (kg)</label>
+                <input type="number" id="assess-squat" name="record_squat" class="glass-input" placeholder="کیلوگرم" min="0" step="0.5">
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">رکورد ددلیفت؟ (kg)</label>
-                <input type="number" name="record_deadlift" class="glass-input" placeholder="کیلوگرم" min="0" step="0.5">
+            <div class="assessment-field">
+                <label for="assess-deadlift" class="assessment-label">رکورد ددلیفت؟ (kg)</label>
+                <input type="number" id="assess-deadlift" name="record_deadlift" class="glass-input" placeholder="کیلوگرم" min="0" step="0.5">
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">رکورد پرس سینه هالتر؟ (kg)</label>
-                <input type="number" name="record_bench" class="glass-input" placeholder="کیلوگرم" min="0" step="0.5">
+            <div class="assessment-field">
+                <label for="assess-bench" class="assessment-label">رکورد پرس سینه هالتر؟ (kg)</label>
+                <input type="number" id="assess-bench" name="record_bench" class="glass-input" placeholder="کیلوگرم" min="0" step="0.5">
             </div>
         </div>
 
         <div class="ex-card">
-            <h3 style="color:var(--accent); margin-top:0; border-bottom:1px solid var(--border-hairline); padding-bottom:10px;">🤸‍♂️ موبیلیتی و مفاصل</h3>
+            <h3 class="assessment-card-title">🤸‍♂️ موبیلیتی و مفاصل</h3>
             
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">تست شانه (Wall Slide): آیا دست‌ها کامل صاف می‌شوند؟</label>
-                <select name="wall_slide_test" class="glass-input">
+            <div class="assessment-field">
+                <label for="assess-wall-slide" class="assessment-label">تست شانه (Wall Slide): آیا دست‌ها کامل صاف می‌شوند؟</label>
+                <select id="assess-wall-slide" name="wall_slide_test" title="تست شانه (Wall Slide)" class="glass-input">
                     <option value="">انتخاب کنید...</option>
                     <option value="بله، به راحتی">بله، به راحتی</option>
                     <option value="خیر، محدودیت دارم">خیر، محدودیت دارم</option>
                 </select>
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">تست همسترینگ (Toe Touch): دستتان تا کجا به زمین می‌رسد؟</label>
-                <select name="hamstring_toe_touch" class="glass-input">
+            <div class="assessment-field">
+                <label for="assess-hamstring" class="assessment-label">تست همسترینگ (Toe Touch): دستتان تا کجا به زمین می‌رسد؟</label>
+                <select id="assess-hamstring" name="hamstring_toe_touch" title="تست همسترینگ (Toe Touch)" class="glass-input">
                     <option value="">انتخاب کنید...</option>
                     <option value="palm">لمس زمین با کف دست</option>
                     <option value="fingers">لمس زمین با نوک انگشتان</option>
@@ -86,9 +86,9 @@
                     <option value="shin">فقط تا وسط ساق</option>
                 </select>
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">تست اسکات عمیق: آیا پاشنه‌ها روی زمین می‌ماند؟</label>
-                <select name="deep_squat_test" class="glass-input">
+            <div class="assessment-field">
+                <label for="assess-deep-squat" class="assessment-label">تست اسکات عمیق: آیا پاشنه‌ها روی زمین می‌ماند؟</label>
+                <select id="assess-deep-squat" name="deep_squat_test" title="تست اسکات عمیق" class="glass-input">
                     <option value="">انتخاب کنید...</option>
                     <option value="بله، تعادل کامل دارم">بله، تعادل کامل دارم</option>
                     <option value="خیر، پاشنه‌ام بلند می‌شود">خیر، پاشنه‌ام بلند می‌شود</option>
@@ -97,15 +97,15 @@
         </div>
 
         <div class="ex-card">
-            <h3 style="color:var(--accent); margin-top:0; border-bottom:1px solid var(--border-hairline); padding-bottom:10px;">🩺 ریکاوری و سبک زندگی</h3>
+            <h3 class="assessment-card-title">🩺 ریکاوری و سبک زندگی</h3>
             
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">آسیب‌دیدگی یا درد مزمن (شانه، زانو، کمر)؟</label>
-                <textarea name="injury_history" class="glass-input" placeholder="اگر موردی هست، دقیق توضیح دهید..."></textarea>
+            <div class="assessment-field">
+                <label for="assess-injury" class="assessment-label">آسیب‌دیدگی یا درد مزمن (شانه، زانو، کمر)؟</label>
+                <textarea id="assess-injury" name="injury_history" class="glass-input" placeholder="اگر موردی هست، دقیق توضیح دهید..."></textarea>
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">کدام عضله دیرتر رشد می‌کند یا پمپاژ می‌شود؟</label>
-                <select name="stubborn_muscle" class="glass-input">
+            <div class="assessment-field">
+                <label for="assess-stubborn" class="assessment-label">کدام عضله دیرتر رشد می‌کند یا پمپاژ می‌شود؟</label>
+                <select id="assess-stubborn" name="stubborn_muscle" title="عضله دیررشد" class="glass-input">
                     <option value="">انتخاب کنید...</option>
                     <option value="chest">سینه</option>
                     <option value="back">زیربغل/پشت</option>
@@ -116,13 +116,13 @@
                     <option value="none">هیچکدام</option>
                 </select>
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">میانگین خواب مفید در شبانه‌روز؟ (ساعت)</label>
-                <input type="number" name="avg_sleep" class="glass-input" placeholder="مثال: 7" min="0" max="24" step="0.5">
+            <div class="assessment-field">
+                <label for="assess-sleep" class="assessment-label">میانگین خواب مفید در شبانه‌روز؟ (ساعت)</label>
+                <input type="number" id="assess-sleep" name="avg_sleep" class="glass-input" placeholder="مثال: 7" min="0" max="24" step="0.5">
             </div>
-            <div style="margin-top:15px; text-align:right;">
-                <label style="font-weight:bold; font-size:0.95rem; display:block;">وضعیت فعلی تغذیه شما چیست؟</label>
-                <select name="diet_status" class="glass-input">
+            <div class="assessment-field">
+                <label for="assess-diet" class="assessment-label">وضعیت فعلی تغذیه شما چیست؟</label>
+                <select id="assess-diet" name="diet_status" title="وضعیت فعلی تغذیه" class="glass-input">
                     <option value="">انتخاب کنید...</option>
                     <option value="surplus">کالری مازاد (دوره حجم)</option>
                     <option value="maintenance">تثبیت وزن (نگهداری)</option>
@@ -131,7 +131,7 @@
             </div>
         </div>
 
-        <button type="submit" id="assessment-submit-btn" class="save-btn" style="margin-top:10px; padding:15px; font-size:1.1rem; border-radius:15px; background:var(--accent); width: 100%;">
+        <button type="submit" id="assessment-submit-btn" class="save-btn assessment-submit-btn">
             💾 ثبت و ذخیره پروفایل بدنی
         </button>
         
