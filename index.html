@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>SMART COACH — سیستم مدیریت تمرین</title>
     <meta name="description" content="سیستم مینیمال و پیشرفته مدیریت تمرینات بدنسازی با مربی هوش مصنوعی">
     
@@ -22,10 +22,10 @@
     <!-- Minimalist Architectural Header -->
     <header class="site-header" id="main-nav">
         <div class="header-top-row">
-            <div class="brand-mark" onclick="app.navigateTo('workout')">
+            <button type="button" class="brand-mark" onclick="app.navigateTo('workout')">
                 <span class="brand-dot"></span>
                 SMART COACH
-            </div>
+            </button>
             
             <div class="header-controls">
                 <button type="button" class="streak-pill-btn" onclick="app.navigateTo('profile')" title="مشاهده زنجیره تمرینی و آمار" id="headerStreakBtn">
@@ -124,7 +124,7 @@
         <div class="chat-window" id="chatWindow" role="dialog" aria-modal="true">
             <div class="chat-header">
                 <span>مربی هوشمند</span>
-                <span style="cursor:pointer; font-size:1.2rem; color:var(--text-secondary);" onclick="app.toggleChat()">×</span>
+                <button type="button" class="modal-close-x" onclick="app.toggleChat()" aria-label="بستن گفتگو">×</button>
             </div>
             
             <div class="chat-body" id="chatBody"></div>
@@ -138,7 +138,7 @@
             </div>
 
             <div class="chat-input-area">
-                <input type="text" id="chatInput" class="chat-input" placeholder="سوال خود را بنویسید..." onkeypress="if(event.key==='Enter') app.sendMessage()">
+                <input type="text" id="chatInput" class="chat-input" placeholder="سوال خود را بنویسید..." onkeydown="if(event.key==='Enter') app.sendMessage()">
                 <button type="button" onclick="app.sendMessage()" class="send-btn" aria-label="ارسال">↵</button>
             </div>
         </div>
@@ -147,6 +147,8 @@
             <span style="font-size: 1.2rem;">✦</span>
         </button>
     </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>

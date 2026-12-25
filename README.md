@@ -1,13 +1,18 @@
 # 🏋️‍♂️ Smart Coach App
 
-Project **Smart Coach** is an advanced web application (V7.0) for workout management featuring cloud database integration, user authentication, and an AI assistant. With a modern and responsive design, this application provides an interactive experience for tracking and following your workout routines.
+Project **Smart Coach** is an advanced web application (V8.5+) for workout management featuring cloud database integration, user authentication, and an AI assistant. With a Swiss Minimalist athletic design, this application provides an interactive experience for tracking and following your workout routines.
 
 ## 🌟 Key Features
 
-* **Modern UI Design:** Uses a Glassmorphism interface with full support for toggling between Dark Mode and Light Mode.
+* **Swiss Minimalist UI Design:** Clean, high-contrast athletic interface with full support for toggling between Dark Mode and Light Mode.
 
+* **AI Integration:** Features a smart chat assistant powered by Gemini (`gemini-2.5-flash` with automatic model detection via `ListModels`), providing concise biomechanical and fitness advice based on the user's profile.
 
-* **AI Integration:** Features a smart chat assistant developed using the `gemini-1.5-flash` API model, which provides precise, personalized fitness advice based on the user's physical data.
+* **Progressive Overload & Smart Swap:** Automatic weight progression suggestions (`+2.5kg` / `+1.0kg`) and instant biomechanical exercise swapping when gym equipment is busy.
+
+* **Streak Heatmap & 1RM Progression Chart:** Interactive 12-week local-timezone workout heatmap and real-data progression charts for Bench, Squat, Deadlift, and total session volume.
+
+* **Multi-Program Catalog:** Includes 5 structured programs (`arnold_hybrid`, `pro_bodypart_split`, `workouts`, `sabaei_academy`, `complete_fiber_annihilation`) with persistent in-session set tracking, undo, and free exercise jumping.
 
 
 * **Cloud Data Management (Cloud Sync):** Utilizes Google Apps Script (GAS) as a cloud backend for user authentication (login and signup) and profile synchronization.
@@ -54,6 +59,11 @@ You do not need to install heavy frameworks to run this project; the setup proce
 4. **Personalize Profile:** Navigate to the "Assessment" section (📋) and fill in your physical details, personal records, and injury history. This ensures your data is saved to the cloud and effectively utilized by the AI.
 
 
+
+## 🔒 Security Note
+
+* User authentication and cloud sync rely on a Google Apps Script (GAS) endpoint. For production use, ensure the GAS backend issues and validates a per-session authentication `token` on all read/write endpoints (`getUserData`, `getAssessment`, `syncUserData`, `saveAssessment`) rather than trusting `phone` alone.
+* Gemini API keys are stored locally in the browser and sent via the `x-goog-api-key` header; for multi-user public deployments, route Gemini requests through a server-side proxy.
 
 ## 📁 Project File Structure
 

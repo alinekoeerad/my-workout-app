@@ -1,8 +1,8 @@
 {
   "program_info": {
-    "name": "Alireza abaei Academy - Handwrtten Program (Corrected)",
+    "name": "Alireza Sabaei Academy - Handwritten Program (Corrected)",
     "version": "1.1",
-    "author": "Alireza abaei",
+    "author": "Alireza Sabaei",
     "description": "Extracted and corrected from handwritten coach sheets provided by Ali."
   },
   "days": {
@@ -14,7 +14,7 @@
           "name_en": "Battle Rope",
           "name_fa": "بتل روپ",
           "sets": 4,
-          "reps": "25 sec",
+          "time": "25 sec",
           "rest": 60,
           "note": "شروع تمرین"
         },
@@ -39,7 +39,7 @@
           "name_en": "Plank",
           "name_fa": "شکم پلانک",
           "sets": 4,
-          "reps": "20",
+          "time": "20 sec",
           "rest": 60
         },
         {

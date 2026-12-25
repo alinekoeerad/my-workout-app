@@ -111,7 +111,7 @@
             { "code": "4", "name_en": "Overhead Cable Tricep Extension", "name_fa": "پشت بازو سیمکش از پشت سر", "sets": 4, "reps": "10-12", "rest": 90, "note": "حجم سر بلند پشت بازو بدون فشار به آرنج.", "ai_query": "Overhead cable tricep extension" },
             { "code": "5", "name_en": "Single-Arm Tricep Pushdown", "name_fa": "پشت بازو سیمکش تکدست", "sets": 3, "reps": "12-15", "rest": 60, "note": "تفکیک و فرمدهی پشت بازو.", "ai_query": "Single arm tricep pushdown" },
             { "code": "6a", "name_en": "Reverse EZ-Bar Curl", "name_fa": "جلو بازو هالتر مچ برعکس", "sets": 4, "reps": "10-12", "rest": 0, "note": "سوپرست با حرکت بعد برای ضخامت ساعد.", "ai_query": "Reverse barbell curl" },
-            { "code": "6b", "name_en": "Farmer's Walk (Heavy DBs)", "name_fa": "راه رفتن کشاورز با دمبل سنگین", "sets": 4, "reps": "45 sec", "rest": 90, "note": "دمبلهای بسیار سنگین را در دست بگیرید و ۴۵ ثانیه راه بروید؛ قاتل ساعد و کول!", "ai_query": "Farmers walk forearm growth" }
+            { "code": "6b", "name_en": "Farmer's Walk (Heavy DBs)", "name_fa": "راه رفتن کشاورز با دمبل سنگین", "sets": 4, "time": "45 sec", "rest": 90, "note": "دمبلهای بسیار سنگین را در دست بگیرید و ۴۵ ثانیه راه بروید؛ قاتل ساعد و کول!", "ai_query": "Farmers walk forearm growth" }
           ]
         }
       ]

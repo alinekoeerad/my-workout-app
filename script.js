@@ -70,7 +70,7 @@ const PROGRAMS_CATALOG = [
     },
     {
         id: "sabaei_academy",
-        name: "Alireza Sabaei Academy - Handwrtten Program (Corrected)",
+        name: "Alireza Sabaei Academy - Handwritten Program (Corrected)",
         name_fa: "برنامه آکادمی علیرضا سباعی (دست‌نویس مربی)",
         version: "1.1",
         author: "Alireza Sabaei",
@@ -86,122 +86,234 @@ const PROGRAMS_CATALOG = [
             { day: "day2", title: "جلسه دوم: پا، پشت بازو و ساق (۱۱ حرکت)" },
             { day: "day3", title: "جلسه سوم: پهلو، زیربغل و جلوبازو (۱۳ حرکت)" }
         ]
+    },
+    {
+        id: "complete_fiber_annihilation",
+        name: "Complete Fiber Annihilation - 4-Day Split",
+        name_fa: "نابودی کامل فیبرهای عضلانی (اسپلیت ۴ روزه)",
+        version: "1.0",
+        author: "AI Coach",
+        tagline: "اسپلیت ۴ روزه پرحجم با سوپرست‌های ترکیبی به ایزوله برای تمام زوایای عضلانی",
+        description: "برنامه ۴ روزه هایپرتروفی با حجم بالا برای هدف‌گیری تمام سرهای عضلانی و فیبرها با استفاده از سوپرست‌های سنگین چندمفصلی به تک‌مفصلی.",
+        target: "حجم حداکثری عضلانی، تمرین ۴ روز در هفته با سوپرست‌های حرفه‌ای",
+        daysCount: 4,
+        tags: ["۴ روز در هفته", "سوپرست ترکیبی", "هایپرتروفی", "حجم بالا"],
+        icon: "🔥",
+        file: "complete_fiber_annihilation.json",
+        daysSummary: [
+            { day: "day1", title: "روز ۱: سینه و پشت‌بازو (تخریب کامل فیبرها)" },
+            { day: "day2", title: "روز ۲: پشت، جلوبازو و ساعد (پهنا، ضخامت و پیک)" },
+            { day: "day3", title: "روز ۳: پاها (حجم کامل پایین‌تنه)" },
+            { day: "day4", title: "روز ۴: سرشانه ۳ بعدی، کول و شکم" }
+        ]
     }
 ];
 
 // --- SMART SWAP CATALOG (دستگاه اشغاله / جایگزین فوری بیومکانیکال) ---
+// Note: Specific isolation/limb categories are placed before general press categories
+// so compound keywords like "incline" don't shadow "Incline Dumbbell Curl" or "Incline Lateral Raise".
 const SWAP_CATALOG = {
-    "bench_press": {
-        category: "سینه و پرس سینه",
-        matchRegex: /bench press|پرس سینه|chest press|flat/i,
+    "lateral_raise": {
+        category: "سرشانه جانبی (Side Delts)",
+        matchRegex: /lateral raise|نشر جانب|نشر سرشانه|نشر از جانب|cable lateral/i,
         alternatives: [
             {
-                name_fa: "پرس سینه دمبل موازی (خنثی)",
-                name_en: "Neutral-Grip Dumbbell Bench Press",
+                name_fa: "نشر جانب دمبل خوابیده روی میز شیب‌دار",
+                name_en: "Incline Bench DB Lateral Raise",
                 type: "دمبل",
-                note: "بدون چرخش داخلی شانه؛ بالاترین فعال‌سازی بخش میانی سینه و ایمن‌ترین زاویه برای مفصل",
-                sets: 4,
-                reps: "8-10",
-                rest: 90
-            },
-            {
-                name_fa: "پرس سینه دستگاه ماتریکس/نشسته",
-                name_en: "Seated Machine Chest Press",
-                type: "دستگاه",
-                note: "مسیر حرکتی ثابت و کنترل‌شده؛ امکان تمرکز صددرصدی روی انقباض بدون نیاز به تعادل وزنه",
-                sets: 4,
-                reps: "10-12",
-                rest: 90
-            },
-            {
-                name_fa: "شنا سوئدی روی استپ / آجر یوگا (Deficit)",
-                name_en: "Deficit Push-ups (Hands Elevated)",
-                type: "وزن بدن",
-                note: "دامنه حرکتی عمیق‌تر از زمین؛ هایپرتروفی عالی با کشش عضلانی در انتهای فاز منفی",
+                note: "ایجاد حداکثر تنش در ابتدای دامنه حرکتی (در حالت کشش عضله) برخلاف نشر سرپا",
                 sets: 4,
                 reps: "12-15",
                 rest: 60
             },
             {
-                name_fa: "پرس سینه دمبل روی زمین (Floor Press)",
-                name_en: "Dumbbell Floor Press",
-                type: "دمبل",
-                note: "محدود کردن دامنه اضافه به موازات زمین؛ ایده‌آل برای جلوگیری از فشار به کپسول قدامی شانه",
+                name_fa: "نشر جانب سیمکش تک‌دست با پابند/دستبند",
+                name_en: "Cable Cuff Lateral Raise",
+                type: "سیمکش",
+                note: "کشش یکدست و ممتد در تمام مسیر حرکت بدون افت فشار وزنه در انتها",
                 sets: 4,
-                reps: "8-10",
-                rest: 90
+                reps: "12-15",
+                rest: 60
+            },
+            {
+                name_fa: "نشر جانب با دستگاه نشسته پین‌دار",
+                name_en: "Machine Lateral Raise",
+                type: "دستگاه",
+                note: "حذف کامل کمک‌گرفتن از عضلات کول با تکیه‌گاه محکم سینه",
+                sets: 4,
+                reps: "12-15",
+                rest: 60
             }
         ]
     },
-    "incline_press": {
-        category: "بالاسینه",
-        matchRegex: /incline|بالاسینه|بالا سینه/i,
+    "rear_delt": {
+        category: "دلتوئید خلفی و فیس‌پول",
+        matchRegex: /rear delt|reverse pec|face pull|فیس پول|فیس‌پول|نشر خم|فلای معکوس|بک‌دک/i,
         alternatives: [
             {
-                name_fa: "پرس بالاسینه دمبل زاویه ۳۰ درجه",
-                name_en: "Low-Incline Dumbbell Press (30°)",
-                type: "دمبل",
-                note: "زاویه بهینه ۳۰ درجه که بیشترین درگیری بخش بالایی سینه و کمترین فشار دلتوئید قدامی را دارد",
-                sets: 4,
-                reps: "8-10",
-                rest: 90
-            },
-            {
-                name_fa: "پرس بالا سینه اسمیت با مکث",
-                name_en: "Incline Smith Machine Press",
-                type: "دستگاه",
-                note: "امکان فریز و مکث در نقطه کشش عضلانی برای تحریک فیبرهای تند انقباض سینه",
-                sets: 4,
-                reps: "8-10",
-                rest: 90
-            },
-            {
-                name_fa: "کراس‌اور سیمکش از پایین به بالا",
-                name_en: "Low-to-High Cable Fly",
+                name_fa: "فیس‌پول سیمکش با دو طناب به سمت پیشانی",
+                name_en: "Dual-Rope Cable Face Pull",
                 type: "سیمکش",
-                note: "تنش دائمی روی فیبرهای بالایی سینه در راستای جهت الیاف عضله (Clavicular Head)",
+                note: "چرخش خارجی همزمان شانه برای تقویت روتاتور کاف و سلامت بلندمدت مفصل",
+                sets: 4,
+                reps: "15",
+                rest: 60
+            },
+            {
+                name_fa: "فلای معکوس با دستگاه پک‌دک (Reverse Fly)",
+                name_en: "Reverse Pec Deck Machine",
+                type: "دستگاه",
+                note: "ایزوله دقیق پشت شانه بدون تکان دادن تنه و کمر",
+                sets: 4,
+                reps: "12-15",
+                rest: 60
+            },
+            {
+                name_fa: "نشر خم دمبل سینه روی میز شیب‌دار",
+                name_en: "Chest-Supported DB Rear Delt Fly",
+                type: "دمبل",
+                note: "ایزولاسیون کامل پشت شانه بدون انقباض فیله کمر",
                 sets: 3,
                 reps: "12-15",
                 rest: 60
             }
         ]
     },
-    "flyes": {
-        category: "قفسه و کراس‌اور",
-        matchRegex: /fly|فلای|قفسه|pec deck|crossover/i,
+    "biceps": {
+        category: "جلوبازو و براکیالیس (Biceps)",
+        matchRegex: /bicep|جلو بازو|جلوبازو|preacher|bayesian|hammer curl|zottman|لاری|curl/i,
         alternatives: [
             {
-                name_fa: "فلای سینه دمبل روی میز شیب‌دار ملایم",
-                name_en: "Incline Dumbbell Fly",
+                name_fa: "جلو بازو دمبل روی میز شیب‌دار (Incline DB Curl)",
+                name_en: "Incline Dumbbell Biceps Curl",
                 type: "دمبل",
-                note: "آرنج‌ها با زاویه کمی خم برای محافظت از مفصل؛ کشش عمیق و کنترل‌شده بدون پرتاب",
+                note: "دست‌ها در پشت تنه قرار گرفته و سر بلند جلوبازو را به شدت تحت کشش قرار می‌دهند (قله بازو)",
                 sets: 3,
                 reps: "10-12",
                 rest: 60
             },
             {
-                name_fa: "کراس‌اور سیمکش ایستاده از وسط",
-                name_en: "Mid-Cable Chest Fly",
+                name_fa: "جلو بازو لاری دستگاه پین‌دار یا میز لاری",
+                name_en: "Preacher Curl (Machine or Bench)",
+                type: "دستگاه",
+                note: "تکیه کامل بازو روی پد مانع از ضربه زدن با شانه شده و سر کوتاه را ایزوله می‌کند",
+                sets: 3,
+                reps: "10-12",
+                rest: 60
+            },
+            {
+                name_fa: "جلو بازو چکشی سیمکش با طناب (Hammer)",
+                name_en: "Cable Rope Hammer Curl",
                 type: "سیمکش",
-                note: "پیک کانترکشن فوق‌العاده در نقطه رسیدن دست‌ها به هم؛ بدون نقطه کور فشار وزنه",
+                note: "ضخامت‌دهنده عضله براکیالیس و افزایش قطر بازو و ساعد از نمای روبرو",
+                sets: 3,
+                reps: "12",
+                rest: 60
+            }
+        ]
+    },
+    "triceps": {
+        category: "پشت بازو (Triceps)",
+        matchRegex: /tricep|پشت بازو|پشت‌بازو|pushdown|skullcrusher|skull crusher|katana|دیپ|dip/i,
+        alternatives: [
+            {
+                name_fa: "پشت بازو سیمکش طنابی از پشت سر (Overhead Rope)",
+                name_en: "Overhead Cable Rope Extension",
+                type: "سیمکش",
+                note: "قرارگیری دست بالای سر، سر بلند پشت‌بازو را در کشش کامل قرار می‌دهد که کلید ضخامت بازو است",
+                sets: 4,
+                reps: "12-15",
+                rest: 60
+            },
+            {
+                name_fa: "پشت بازو سیمکش میله صاف/V با آرنج ثابت",
+                name_en: "Straight-Bar Cable Pushdown",
+                type: "سیمکش",
+                note: "بهترین انتخاب برای بارگذاری وزنه سنگین‌تر و تحریک سر خارجی پشت‌بازو",
+                sets: 4,
+                reps: "10-12",
+                rest: 60
+            },
+            {
+                name_fa: "پشت بازو دیپ دستگاه نشسته",
+                name_en: "Seated Machine Dip",
+                type: "دستگاه",
+                note: "ایمن‌ترین شکل اجرای دیپ بدون فشار غیرعادی به کپسول شانه",
+                sets: 3,
+                reps: "12",
+                rest: 60
+            }
+        ]
+    },
+    "forearms": {
+        category: "ساعد و مچ دست",
+        matchRegex: /forearm|ساعد|مچ|wrist|farmer/i,
+        alternatives: [
+            {
+                name_fa: "ساعد هالتر از پشت سرپا (Behind Back Curl)",
+                name_en: "Behind-the-Back Barbell Wrist Curl",
+                type: "هالتر",
+                note: "مچ دست در موقعیت استراحت قرار می‌گیرد و ضخامت بخش داخلی ساعد را به شدت بالا می‌برد",
+                sets: 3,
+                reps: "15",
+                rest: 45
+            },
+            {
+                name_fa: "جلو بازو مچ برعکس با هالتر EZ (Reverse Curl)",
+                name_en: "Reverse EZ-Bar Curl",
+                type: "هالتر EZ",
+                note: "ضخامت بخش بالایی ساعد و عضله براکیورادیالیس با مچ ارگونومیک میله EZ",
                 sets: 3,
                 reps: "12-15",
                 rest: 60
             },
             {
-                name_fa: "فلای دستگاه پروانه‌ای (Pec Deck)",
-                name_en: "Pec Deck Machine Fly",
-                type: "دستگاه",
-                note: "پشتیبانی کامل از تنه و حذف نیروی گشتاور روی مهره‌های کمری",
+                name_fa: "ساعد با دمبل لبه میز (Wrist Extension)",
+                name_en: "Dumbbell Seated Wrist Extension",
+                type: "دمبل",
+                note: "تقویت تاندون‌های بازکننده مچ و جلوگیری از آسیب مفصل آرنج",
                 sets: 3,
-                reps: "12-15",
+                reps: "15",
+                rest: 45
+            }
+        ]
+    },
+    "rows": {
+        category: "زیربغل پارویی و ضخامت (Rows)",
+        matchRegex: /row|قایقی|پارویی|t-bar|تی‌بار|تیبار/i,
+        alternatives: [
+            {
+                name_fa: "زیربغل دمبل تک خم روی میز",
+                name_en: "Single-Arm Dumbbell Row",
+                type: "دمبل",
+                note: "تکیه کامل زانو و دست روی میز برای حذف فشار از مهره‌های کمری و دیسک",
+                sets: 4,
+                reps: "8-10",
+                rest: 75
+            },
+            {
+                name_fa: "زیربغل دمبل جفت سینه روی میز شیب‌دار",
+                name_en: "Chest-Supported Incline DB Row",
+                type: "دمبل",
+                note: "بهترین حرکت برای حذف تقلب و ضربه زدن کمر؛ انقباض خالص عضلات لوزی و میانی پشت",
+                sets: 4,
+                reps: "10-12",
+                rest: 75
+            },
+            {
+                name_fa: "زیربغل قایقی سیمکش با دسته طنابی",
+                name_en: "Seated Cable Row with Rope",
+                type: "سیمکش",
+                note: "امکان باز کردن دست‌ها در انتهای حرکت برای فشردن کامل دلتوئید خلفی و بالای پشت",
+                sets: 3,
+                reps: "10-12",
                 rest: 60
             }
         ]
     },
     "lat_pulldown": {
         category: "زیربغل کشیدنی (Lats)",
-        matchRegex: /lat pulldown|لت|زیربغل سیمکش|pullup|بارفیکس|pulldown/i,
+        matchRegex: /lat pulldown|lat prayer|pullover|پلاور|پول‌اور|لت|زیربغل سیمکش|pullup|pull-up|بارفیکس|pulldown/i,
         alternatives: [
             {
                 name_fa: "زیربغل سیمکش دستگیره دوبل موازی (V-Bar)",
@@ -241,141 +353,9 @@ const SWAP_CATALOG = {
             }
         ]
     },
-    "rows": {
-        category: "زیربغل پارویی و ضخامت (Rows)",
-        matchRegex: /row|قایقی|پارویی|t-bar|تی‌بار/i,
-        alternatives: [
-            {
-                name_fa: "زیربغل دمبل تک خم روی میز",
-                name_en: "Single-Arm Dumbbell Row",
-                type: "دمبل",
-                note: "تکیه کامل زانو و دست روی میز برای حذف فشار از مهره‌های کمری و دیسک",
-                sets: 4,
-                reps: "8-10",
-                rest: 75
-            },
-            {
-                name_fa: "زیربغل دمبل جفت سینه روی میز شیب‌دار",
-                name_en: "Chest-Supported Incline DB Row",
-                type: "دمبل",
-                note: "بهترین حرکت برای حذف تقلب و ضربه زدن کمر؛ انقباض خالص عضلات لوزی و میانی پشت",
-                sets: 4,
-                reps: "10-12",
-                rest: 75
-            },
-            {
-                name_fa: "زیربغل قایقی سیمکش با دسته طنابی",
-                name_en: "Seated Cable Row with Rope",
-                type: "سیمکش",
-                note: "امکان باز کردن دست‌ها در انتهای حرکت برای فشردن کامل دلتوئید خلفی و بالای پشت",
-                sets: 3,
-                reps: "10-12",
-                rest: 60
-            }
-        ]
-    },
-    "lateral_raise": {
-        category: "سرشانه جانبی (Side Delts)",
-        matchRegex: /lateral raise|نشر جانب|نشر سرشانه|نشر از جانب/i,
-        alternatives: [
-            {
-                name_fa: "نشر جانب دمبل خوابیده روی میز شیب‌دار",
-                name_en: "Incline Bench DB Lateral Raise",
-                type: "دمبل",
-                note: "ایجاد حداکثر تنش در ابتدای دامنه حرکتی (در حالت کشش عضله) برخلاف نشر سرپا",
-                sets: 4,
-                reps: "12-15",
-                rest: 60
-            },
-            {
-                name_fa: "نشر جانب سیمکش تک‌دست با پابند/دستبند",
-                name_en: "Cable Cuff Lateral Raise",
-                type: "سیمکش",
-                note: "کشش یکدست و ممتد در تمام مسیر حرکت بدون افت فشار وزنه در انتها",
-                sets: 4,
-                reps: "12-15",
-                rest: 60
-            },
-            {
-                name_fa: "نشر جانب با دستگاه نشسته پین‌دار",
-                name_en: "Machine Lateral Raise",
-                type: "دستگاه",
-                note: "حذف کامل کمک‌گرفتن از عضلات کول با تکیه‌گاه محکم سینه",
-                sets: 4,
-                reps: "12-15",
-                rest: 60
-            }
-        ]
-    },
-    "overhead_press": {
-        category: "پرس سرشانه",
-        matchRegex: /overhead press|shoulder press|پرس سرشانه/i,
-        alternatives: [
-            {
-                name_fa: "پرس سرشانه دمبل نشسته زاویه ۷۵ درجه",
-                name_en: "Seated Dumbbell Shoulder Press (75°)",
-                type: "دمبل",
-                note: "شیب ملایم پشتی صندلی فضای آکرومیون شانه را باز نگه داشته و از گیر افتادن تاندون جلوگیری می‌کند",
-                sets: 4,
-                reps: "8-10",
-                rest: 90
-            },
-            {
-                name_fa: "پرس لندماین تک‌دست ایستاده (Landmine Press)",
-                name_en: "Single-Arm Standing Landmine Press",
-                type: "هالتر لندماین",
-                note: "ارگونومیک‌ترین مسیر فشردن بار؛ هماهنگ با ریتم حرکتی کتف و مفصل شانه بدون درد",
-                sets: 3,
-                reps: "10-12",
-                rest: 75
-            },
-            {
-                name_fa: "پرس سرشانه دستگاه ماتریکس نشسته",
-                name_en: "Machine Overhead Press",
-                type: "دستگاه",
-                note: "پایداری کامل بدن با صندلی محکم و بدون فشار به مهره‌های کمری",
-                sets: 3,
-                reps: "10-12",
-                rest: 75
-            }
-        ]
-    },
-    "rear_delt": {
-        category: "دلتوئید خلفی و فیس‌پول",
-        matchRegex: /rear delt|face pull|فیس پول|نشر خم/i,
-        alternatives: [
-            {
-                name_fa: "فیس‌پول سیمکش با دو طناب به سمت پیشانی",
-                name_en: "Dual-Rope Cable Face Pull",
-                type: "سیمکش",
-                note: "چرخش خارجی همزمان شانه برای تقویت روتاتور کاف و سلامت بلندمدت مفصل",
-                sets: 4,
-                reps: "15",
-                rest: 60
-            },
-            {
-                name_fa: "فلای معکوس با دستگاه پک‌دک (Reverse Fly)",
-                name_en: "Reverse Pec Deck Machine",
-                type: "دستگاه",
-                note: "ایزوله دقیق پشت شانه بدون تکان دادن تنه و کمر",
-                sets: 4,
-                reps: "12-15",
-                rest: 60
-            },
-            {
-                name_fa: "نشر خم دمبل سینه روی میز شیب‌دار",
-                name_en: "Chest-Supported DB Rear Delt Fly",
-                type: "دمبل",
-                note: "ایزولاسیون کامل پشت شانه بدون انقباض فیله کمر",
-                sets: 3,
-                reps: "12-15",
-                rest: 60
-            }
-        ]
-    },
     "quads": {
         category: "چهارسر ران و پا",
-        matchRegex: /leg press|squat|اسکات|پرس پا|hack|چهارسر|هک اسکات|ران/i,
+        matchRegex: /leg press|leg extension|squat|اسکات|پرس پا|hack|چهارسر|هک اسکات|هاک|جلو ران|جلوران|جلوپا/i,
         alternatives: [
             {
                 name_fa: "هک اسکات دستگاه ماتریکس پا پایین",
@@ -417,7 +397,7 @@ const SWAP_CATALOG = {
     },
     "hamstrings": {
         category: "پشت پا و همسترینگ",
-        matchRegex: /leg curl|hamstring|همسترینگ|پشت پا|ددلیفت رومانیایی|rdl/i,
+        matchRegex: /leg curl|hamstring|همسترینگ|پشت پا|پشت ران|deadlift|ددلیفت|rdl/i,
         alternatives: [
             {
                 name_fa: "پشت پا دستگاه نشسته با شیب تنه رو به جلو",
@@ -448,108 +428,75 @@ const SWAP_CATALOG = {
             }
         ]
     },
-    "triceps": {
-        category: "پشت بازو (Triceps)",
-        matchRegex: /tricep|پشت بازو|pushdown|skullcrusher|دیپ|dip/i,
+    "calves": {
+        category: "ساق پا (Calves)",
+        matchRegex: /calf|ساق پا|ساق/i,
         alternatives: [
             {
-                name_fa: "پشت بازو سیمکش طنابی از پشت سر (Overhead Rope)",
-                name_en: "Overhead Cable Rope Extension",
-                type: "سیمکش",
-                note: "قرارگیری دست بالای سر، سر بلند پشت‌بازو را در کشش کامل قرار می‌دهد که کلید ضخامت بازو است",
+                name_fa: "ساق پا ایستاده دستگاه اسمیت روی استپ",
+                name_en: "Smith Machine Standing Calf Raise",
+                type: "دستگاه",
+                note: "کشش عمیق پاشنه در پایین و مکث ۲ ثانیه‌ای برای تحریک حداکثری عضله دوقلو",
+                sets: 4,
+                reps: "15",
+                rest: 60
+            },
+            {
+                name_fa: "ساق پا روی دستگاه پرس پا ۴۵ درجه",
+                name_en: "Leg Press Calf Raise",
+                type: "دستگاه",
+                note: "بارگذاری ایمن بدون فشار روی ستون فقرات و شانه‌ها",
+                sets: 4,
+                reps: "15-20",
+                rest: 60
+            },
+            {
+                name_fa: "ساق پا تک‌پا با دمبل روی پله",
+                name_en: "Single-Leg Dumbbell Calf Raise",
+                type: "دمبل",
+                note: "تمرکز کامل روی تقارن و دامنه حرکتی هر ساق به صورت مجزا",
+                sets: 3,
+                reps: "15",
+                rest: 45
+            }
+        ]
+    },
+    "traps": {
+        category: "کول و ذوزنقه‌ای (Traps)",
+        matchRegex: /shrug|شراگ|شراگز/i,
+        alternatives: [
+            {
+                name_fa: "شراگ دمبل با تنه کمی متمایل به جلو",
+                name_en: "Incline-Torso Dumbbell Shrugs",
+                type: "دمبل",
+                note: "همراستا شدن با فیبرهای بالایی و میانی کول برای حجم و ضخامت بیشتر",
                 sets: 4,
                 reps: "12-15",
                 rest: 60
             },
             {
-                name_fa: "پشت بازو سیمکش میله صاف/V با آرنج ثابت",
-                name_en: "Straight-Bar Cable Pushdown",
+                name_fa: "شراگ سیمکش با میله صاف",
+                name_en: "Standing Cable Shrugs",
                 type: "سیمکش",
-                note: "بهترین انتخاب برای بارگذاری وزنه سنگین‌تر و تحریک سر خارجی پشت‌بازو",
+                note: "تنش پیوسته بدون ضربه زدن در شروع و پایان حرکت",
                 sets: 4,
-                reps: "10-12",
+                reps: "12-15",
                 rest: 60
             },
             {
-                name_fa: "پشت بازو دیپ دستگاه نشسته",
-                name_en: "Seated Machine Dip",
-                type: "دستگاه",
-                note: "ایمن‌ترین شکل اجرای دیپ بدون فشار غیرعادی به کپسول شانه",
-                sets: 3,
-                reps: "12",
-                rest: 60
-            }
-        ]
-    },
-    "biceps": {
-        category: "جلوبازو و براکیالیس (Biceps)",
-        matchRegex: /bicep|جلو بازو|جلوبازو|curl|لاری/i,
-        alternatives: [
-            {
-                name_fa: "جلو بازو دمبل روی میز شیب‌دار (Incline DB Curl)",
-                name_en: "Incline Dumbbell Biceps Curl",
-                type: "دمبل",
-                note: "دست‌ها در پشت تنه قرار گرفته و سر بلند جلوبازو را به شدت تحت کشش قرار می‌دهند (قله بازو)",
-                sets: 3,
-                reps: "10-12",
-                rest: 60
-            },
-            {
-                name_fa: "جلو بازو لاری دستگاه پین‌دار یا میز لاری",
-                name_en: "Preacher Curl (Machine or Bench)",
-                type: "دستگاه",
-                note: "تکیه کامل بازو روی پد مانع از ضربه زدن با شانه شده و سر کوتاه را ایزوله می‌کند",
-                sets: 3,
-                reps: "10-12",
-                rest: 60
-            },
-            {
-                name_fa: "جلو بازو چکشی سیمکش با طناب (Hammer)",
-                name_en: "Cable Rope Hammer Curl",
-                type: "سیمکش",
-                note: "ضخامت‌دهنده عضله براکیالیس و افزایش قطر بازو و ساعد از نمای روبرو",
-                sets: 3,
-                reps: "12",
-                rest: 60
-            }
-        ]
-    },
-    "forearms": {
-        category: "ساعد و مچ دست",
-        matchRegex: /forearm|ساعد|مچ|wrist/i,
-        alternatives: [
-            {
-                name_fa: "ساعد هالتر از پشت سرپا (Behind Back Curl)",
-                name_en: "Behind-the-Back Barbell Wrist Curl",
+                name_fa: "کول هالتر یا دمبل از پشت",
+                name_en: "Behind-the-Back Barbell Shrugs",
                 type: "هالتر",
-                note: "مچ دست در موقعیت استراحت قرار می‌گیرد و ضخامت بخش داخلی ساعد را به شدت بالا می‌برد",
+                note: "کشش کتف به سمت عقب و بالا بدون برخورد میله به ران",
                 sets: 3,
-                reps: "15",
-                rest: 45
-            },
-            {
-                name_fa: "جلو بازو مچ برعکس با هالتر EZ (Reverse Curl)",
-                name_en: "Reverse EZ-Bar Curl",
-                type: "هالتر EZ",
-                note: "ضخامت بخش بالایی ساعد و عضله براکیورادیالیس با مچ ارگونومیک میله EZ",
-                sets: 3,
-                reps: "12-15",
+                reps: "12",
                 rest: 60
-            },
-            {
-                name_fa: "ساعد با دمبل لبه میز (Wrist Extension)",
-                name_en: "Dumbbell Seated Wrist Extension",
-                type: "دمبل",
-                note: "تقویت تاندون‌های بازکننده مچ و جلوگیری از آسیب مفصل آرنج",
-                sets: 3,
-                reps: "15",
-                rest: 45
             }
         ]
     },
     "core": {
         category: "میان‌تنه و شکم",
-        matchRegex: /plank|پلانک|ab|شکم|کرانچ|crunch|core/i,
+        matchRegex: /plank|پلانک|ab|شکم|کرانچ|crunch|core|leg raise|زیرشکم|پهلو|woodchopper/i,
         alternatives: [
             {
                 name_fa: "زیرشکم خلبانی / بارفیکس با زانوی خم",
@@ -579,6 +526,147 @@ const SWAP_CATALOG = {
                 rest: 45
             }
         ]
+    },
+    "flyes": {
+        category: "قفسه و کراس‌اور",
+        matchRegex: /fly|فلای|قفسه|pec deck|پک دک|پک‌دک|crossover/i,
+        alternatives: [
+            {
+                name_fa: "فلای سینه دمبل روی میز شیب‌دار ملایم",
+                name_en: "Incline Dumbbell Fly",
+                type: "دمبل",
+                note: "آرنج‌ها با زاویه کمی خم برای محافظت از مفصل؛ کشش عمیق و کنترل‌شده بدون پرتاب",
+                sets: 3,
+                reps: "10-12",
+                rest: 60
+            },
+            {
+                name_fa: "کراس‌اور سیمکش ایستاده از وسط",
+                name_en: "Mid-Cable Chest Fly",
+                type: "سیمکش",
+                note: "پیک کانترکشن فوق‌العاده در نقطه رسیدن دست‌ها به هم؛ بدون نقطه کور فشار وزنه",
+                sets: 3,
+                reps: "12-15",
+                rest: 60
+            },
+            {
+                name_fa: "فلای دستگاه پروانه‌ای (Pec Deck)",
+                name_en: "Pec Deck Machine Fly",
+                type: "دستگاه",
+                note: "پشتیبانی کامل از تنه و حذف نیروی گشتاور روی مهره‌های کمری",
+                sets: 3,
+                reps: "12-15",
+                rest: 60
+            }
+        ]
+    },
+    "overhead_press": {
+        category: "پرس سرشانه",
+        matchRegex: /overhead press|shoulder press|db press.*75|پرس سرشانه/i,
+        alternatives: [
+            {
+                name_fa: "پرس سرشانه دمبل نشسته زاویه ۷۵ درجه",
+                name_en: "Seated Dumbbell Shoulder Press (75°)",
+                type: "دمبل",
+                note: "شیب ملایم پشتی صندلی فضای آکرومیون شانه را باز نگه داشته و از گیر افتادن تاندون جلوگیری می‌کند",
+                sets: 4,
+                reps: "8-10",
+                rest: 90
+            },
+            {
+                name_fa: "پرس لندماین تک‌دست ایستاده (Landmine Press)",
+                name_en: "Single-Arm Standing Landmine Press",
+                type: "هالتر لندماین",
+                note: "ارگونومیک‌ترین مسیر فشردن بار؛ هماهنگ با ریتم حرکتی کتف و مفصل شانه بدون درد",
+                sets: 3,
+                reps: "10-12",
+                rest: 75
+            },
+            {
+                name_fa: "پرس سرشانه دستگاه ماتریکس نشسته",
+                name_en: "Machine Overhead Press",
+                type: "دستگاه",
+                note: "پایداری کامل بدن با صندلی محکم و بدون فشار به مهره‌های کمری",
+                sets: 3,
+                reps: "10-12",
+                rest: 75
+            }
+        ]
+    },
+    "incline_press": {
+        category: "بالاسینه",
+        matchRegex: /incline.*(press|chest|bench)|بالاسینه|بالا سینه/i,
+        alternatives: [
+            {
+                name_fa: "پرس بالاسینه دمبل زاویه ۳۰ درجه",
+                name_en: "Low-Incline Dumbbell Press (30°)",
+                type: "دمبل",
+                note: "زاویه بهینه ۳۰ درجه که بیشترین درگیری بخش بالایی سینه و کمترین فشار دلتوئید قدامی را دارد",
+                sets: 4,
+                reps: "8-10",
+                rest: 90
+            },
+            {
+                name_fa: "پرس بالا سینه اسمیت با مکث",
+                name_en: "Incline Smith Machine Press",
+                type: "دستگاه",
+                note: "امکان فریز و مکث در نقطه کشش عضلانی برای تحریک فیبرهای تند انقباض سینه",
+                sets: 4,
+                reps: "8-10",
+                rest: 90
+            },
+            {
+                name_fa: "کراس‌اور سیمکش از پایین به بالا",
+                name_en: "Low-to-High Cable Fly",
+                type: "سیمکش",
+                note: "تنش دائمی روی فیبرهای بالایی سینه در راستای جهت الیاف عضله (Clavicular Head)",
+                sets: 3,
+                reps: "12-15",
+                rest: 60
+            }
+        ]
+    },
+    "bench_press": {
+        category: "سینه و پرس سینه",
+        matchRegex: /bench press|پرس سینه|chest press|flat.*press/i,
+        alternatives: [
+            {
+                name_fa: "پرس سینه دمبل موازی (خنثی)",
+                name_en: "Neutral-Grip Dumbbell Bench Press",
+                type: "دمبل",
+                note: "بدون چرخش داخلی شانه؛ بالاترین فعال‌سازی بخش میانی سینه و ایمن‌ترین زاویه برای مفصل",
+                sets: 4,
+                reps: "8-10",
+                rest: 90
+            },
+            {
+                name_fa: "پرس سینه دستگاه ماتریکس/نشسته",
+                name_en: "Seated Machine Chest Press",
+                type: "دستگاه",
+                note: "مسیر حرکتی ثابت و کنترل‌شده؛ امکان تمرکز صددرصدی روی انقباض بدون نیاز به تعادل وزنه",
+                sets: 4,
+                reps: "10-12",
+                rest: 90
+            },
+            {
+                name_fa: "شنا سوئدی روی استپ / آجر یوگا (Deficit)",
+                name_en: "Deficit Push-ups (Hands Elevated)",
+                type: "وزن بدن",
+                note: "دامنه حرکتی عمیق‌تر از زمین؛ هایپرتروفی عالی با کشش عضلانی در انتهای فاز منفی",
+                sets: 4,
+                reps: "12-15",
+                rest: 60
+            },
+            {
+                name_fa: "پرس سینه دمبل روی زمین (Floor Press)",
+                name_en: "Dumbbell Floor Press",
+                type: "دمبل",
+                note: "محدود کردن دامنه اضافه به موازات زمین؛ ایده‌آل برای جلوگیری از فشار به کپسول قدامی شانه",
+                sets: 4,
+                reps: "8-10",
+                rest: 90
+            }
+        ]
     }
 };
 
@@ -596,14 +684,40 @@ const state = {
     restTimer: null,
     restTimeRemaining: 0,
     loggedWeights: JSON.parse(localStorage.getItem('workout_weights') || '{}'),
+    weightHistory: JSON.parse(localStorage.getItem('workout_weight_history') || '{}'),
     swappedExercises: JSON.parse(localStorage.getItem('swapped_exercises') || '{}'),
     workoutHistory: JSON.parse(localStorage.getItem('workout_history') || '[]'),
+    sessionProgress: JSON.parse(localStorage.getItem('workout_session_progress') || '{}'),
     activeChartMetric: 'bench',
     
     // Cloud API & Auth System
     gasUrl: "https://script.google.com/macros/s/AKfycbwsBVIb8nIiGvVEp4pRh1_HWDwSNOd5ae-fYzmkWqi64X7iaEVjzuRi3o1G_0lT3jZFSg/exec",
     currentUser: JSON.parse(localStorage.getItem('user_auth')) || null
 };
+
+// --- LOCAL DATE HELPERS (Timezone-Safe) ---
+function formatLocalDate(date = new Date()) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+}
+
+function parseLocalDate(dateStr) {
+    if (!dateStr || typeof dateStr !== 'string') return new Date();
+    const parts = dateStr.split('-').map(n => parseInt(n, 10));
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return new Date(dateStr);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+
+function formatShortPersianDate(dateStr) {
+    try {
+        const d = parseLocalDate(dateStr);
+        return new Intl.DateTimeFormat('fa-IR', { month: 'short', day: 'numeric' }).format(d);
+    } catch (e) {
+        return dateStr;
+    }
+}
 
 // --- 2. INITIALIZATION ---
 document.addEventListener('DOMContentLoaded', async () => {
@@ -621,9 +735,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.addEventListener('click', unlockAudio);
     window.addEventListener('touchstart', unlockAudio);
 
-    // Load workout database and sync cloud data if user is logged in
+    // Close modals and chat on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            app.closeAllModals();
+            const chatWin = document.getElementById('chatWindow');
+            if (chatWin && chatWin.classList.contains('open')) {
+                chatWin.classList.remove('open');
+            }
+        }
+    });
+
+    // Load workout database and sync cloud data if user is logged in (and not guest)
     if (state.currentUser) {
-        await app.pullUserDataFromCloud();
+        if (!state.currentUser.isGuest && state.currentUser.phone) {
+            await app.pullUserDataFromCloud();
+        }
         await loadDatabase();
     }
 
@@ -632,16 +759,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         app.handleRoute();
     });
 
-    // Initial Route Handling
+    // Initial Route Handling (avoid double-render when hash is mutated)
     if (!state.currentUser) {
-        window.location.hash = '#login';
-        app.loadView('login');
+        if (window.location.hash !== '#login') {
+            window.location.hash = '#login';
+        } else {
+            app.handleRoute();
+        }
     } else {
         if (!window.location.hash || window.location.hash === '#login') {
             const firstDay = (state.workouts && Object.keys(state.workouts)[0]) || 'day1';
             window.location.hash = `#workout/${firstDay}`;
+        } else {
+            app.handleRoute();
         }
-        app.handleRoute();
     }
 });
 
@@ -738,9 +869,26 @@ function escapeHtml(str) {
 
 // --- 3. APP ROUTER & CORE LOGIC ---
 const app = {
+    showToast: (message, type = 'info', duration = 3200) => {
+        const container = document.getElementById('toastContainer');
+        if (!container) {
+            console.log(`[Toast:${type}] ${message}`);
+            return;
+        }
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.add('show'));
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 240);
+        }, duration);
+    },
+
     navigateTo: (viewName, param = null) => {
         if (state.isTimerRunning) {
-            alert('لطفاً ابتدا تایمر فعال حرکت را متوقف کنید!');
+            app.showToast('لطفاً ابتدا تایمر فعال حرکت را متوقف کنید!', 'warning');
             return;
         }
         const targetHash = param ? `#${viewName}/${param}` : `#${viewName}`;
@@ -810,7 +958,14 @@ const app = {
     },
 
     loadView: async (viewName, param = null) => {
-        if (state.isTimerRunning) return alert('لطفاً ابتدا تایمر فعال حرکت را متوقف کنید!');
+        if (state.isTimerRunning) {
+            app.showToast('لطفاً ابتدا تایمر فعال حرکت را متوقف کنید!', 'warning');
+            const currentHash = state.currentParam ? `#${state.currentView}/${state.currentParam}` : `#${state.currentView}`;
+            if (window.location.hash !== currentHash) {
+                history.replaceState(null, '', currentHash);
+            }
+            return;
+        }
         app.skipRest();
         app.closeAllModals();
         
@@ -824,6 +979,7 @@ const app = {
         state.currentView = viewName;
         state.currentParam = param;
         
+        document.body.classList.toggle('view-login', viewName === 'login');
         const nav = document.getElementById('main-nav');
         if (nav) nav.style.display = (viewName === 'login') ? 'none' : 'block';
 
@@ -884,13 +1040,13 @@ const app = {
             const result = await res.json();
             
             if (result.status === "success") {
-                alert("ثبت‌نام موفق! حالا می‌توانید وارد حساب خود شوید.");
+                app.showToast("ثبت‌نام موفق! حالا می‌توانید وارد حساب خود شوید.", "success");
                 app.toggleAuth('login');
             } else {
-                alert("خطا: " + result.message);
+                app.showToast("خطا: " + (result.message || "ثبت‌نام انجام نشد"), "error");
             }
         } catch(err) {
-            alert("خطا در ارتباط با سرور ابری!");
+            app.showToast("خطا در ارتباط با سرور ابری!", "error");
         }
         btn.innerText = origText;
         btn.disabled = false;
@@ -917,24 +1073,49 @@ const app = {
             
             if (result.status === "success") {
                 state.currentUser = result.user;
-                localStorage.setItem('user_auth', JSON.stringify(result.user));
+                if (result.token) state.currentUser.token = result.token;
+                localStorage.setItem('user_auth', JSON.stringify(state.currentUser));
                 await app.pullUserDataFromCloud();
                 await loadDatabase();
                 app.navigateTo('workout');
             } else {
-                alert("خطا: " + result.message);
+                app.showToast("خطا: " + (result.message || "ورود ناموفق"), "error");
             }
         } catch(err) {
-            alert("خطا در ارتباط با سرور ابری! در صورت عدم دسترسی به اینترنت، اتصال را بررسی کنید.");
+            app.showToast("خطا در ارتباط با سرور ابری! در صورت عدم دسترسی به اینترنت، اتصال را بررسی کنید.", "error");
         }
         btn.innerText = origText;
         btn.disabled = false;
     },
 
     logout: () => {
-        localStorage.removeItem('user_auth');
+        if (app._syncTimeout) clearTimeout(app._syncTimeout);
+        app.skipRest();
+        const keysToClear = [
+            'user_auth',
+            'user_assessment',
+            'workout_weights',
+            'workout_weight_history',
+            'swapped_exercises',
+            'workout_history',
+            'workout_session_progress',
+            'selected_program',
+            'gemini_api_key',
+            'gemini_working_model'
+        ];
+        keysToClear.forEach(k => localStorage.removeItem(k));
+
         state.currentUser = null;
         state.workouts = null;
+        state.programInfo = null;
+        state.currentProgramId = 'arnold_hybrid';
+        state.apiKey = "";
+        state.loggedWeights = {};
+        state.weightHistory = {};
+        state.swappedExercises = {};
+        state.workoutHistory = [];
+        state.sessionProgress = {};
+        app.updateHeaderStreak();
         app.navigateTo('login');
     },
 
@@ -946,6 +1127,13 @@ const app = {
         
         const btn = document.getElementById('assessment-submit-btn');
         const origText = btn ? btn.innerText : '';
+
+        if (!state.currentUser || state.currentUser.isGuest || !state.currentUser.phone) {
+            app.showToast("اطلاعات ارزیابی به صورت محلی روی دستگاه ذخیره شد.", "success");
+            setTimeout(() => app.navigateTo('profile'), 600);
+            return;
+        }
+
         if (btn) {
             btn.innerText = "در حال ذخیره...";
             btn.disabled = true;
@@ -957,7 +1145,8 @@ const app = {
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ 
                     action: "saveAssessment", 
-                    phone: state.currentUser ? state.currentUser.phone : '', 
+                    phone: state.currentUser.phone,
+                    token: state.currentUser.token || undefined,
                     data: answers 
                 })
             });
@@ -965,9 +1154,10 @@ const app = {
                 btn.innerText = "✓ در سرور ثبت شد";
                 btn.style.background = "var(--success)";
             }
-            setTimeout(() => app.navigateTo('profile'), 1000);
+            app.showToast("فرم ارزیابی با موفقیت ثبت شد.", "success");
+            setTimeout(() => app.navigateTo('profile'), 900);
         } catch(err) {
-            alert("اطلاعات در دستگاه ذخیره شد اما به دلیل اینترنت به سرور ابری ارسال نشد.");
+            app.showToast("اطلاعات در دستگاه ذخیره شد اما به دلیل اینترنت به سرور ابری ارسال نشد.", "warning");
             if (btn) {
                 btn.innerText = origText;
                 btn.disabled = false;
@@ -979,6 +1169,7 @@ const app = {
     // --- CLOUD SYNC ENGINE (همگام‌سازی ابری وزنه‌ها، حرکات جایگزین، تاریخچه و برنامه) ---
     _syncTimeout: null,
     queueCloudSync: () => {
+        if (!state.currentUser || state.currentUser.isGuest || !state.currentUser.phone) return;
         if (app._syncTimeout) clearTimeout(app._syncTimeout);
         app._syncTimeout = setTimeout(() => {
             app.syncUserDataToCloud();
@@ -986,13 +1177,15 @@ const app = {
     },
 
     syncUserDataToCloud: async () => {
-        if (!state.currentUser || !state.currentUser.phone) return;
+        if (!state.currentUser || state.currentUser.isGuest || !state.currentUser.phone) return;
         try {
             const payload = {
                 action: "syncUserData",
                 phone: state.currentUser.phone,
+                token: state.currentUser.token || undefined,
                 data: {
                     weights: state.loggedWeights,
+                    weightHistory: state.weightHistory,
                     swappedExercises: state.swappedExercises,
                     workoutHistory: app.getWorkoutHistory(),
                     selectedProgram: state.currentProgramId || localStorage.getItem('selected_program') || 'arnold_hybrid'
@@ -1015,28 +1208,31 @@ const app = {
     },
 
     pullUserDataFromCloud: async () => {
-        if (!state.currentUser || !state.currentUser.phone) return;
+        if (!state.currentUser || state.currentUser.isGuest || !state.currentUser.phone) return;
         try {
-            const res = await fetch(`${state.gasUrl}?action=getUserData&phone=${state.currentUser.phone}`);
+            const tokenParam = state.currentUser.token ? `&token=${encodeURIComponent(state.currentUser.token)}` : '';
+            const res = await fetch(`${state.gasUrl}?action=getUserData&phone=${encodeURIComponent(state.currentUser.phone)}${tokenParam}`);
             const result = await res.json();
             if (result.status === "success" && result.data) {
                 const cloudData = result.data;
                 console.log("☁️ دریافت داده‌های کاربر از گوگل شیت:", cloudData);
                 
-                // Merge or restore weights
                 if (cloudData.weights && typeof cloudData.weights === 'object') {
                     state.loggedWeights = { ...cloudData.weights, ...state.loggedWeights };
                     localStorage.setItem('workout_weights', JSON.stringify(state.loggedWeights));
                 }
+
+                if (cloudData.weightHistory && typeof cloudData.weightHistory === 'object') {
+                    state.weightHistory = { ...cloudData.weightHistory, ...state.weightHistory };
+                    localStorage.setItem('workout_weight_history', JSON.stringify(state.weightHistory));
+                }
                 
-                // Merge or restore swapped exercises
                 if (cloudData.swappedExercises && typeof cloudData.swappedExercises === 'object') {
                     state.swappedExercises = { ...cloudData.swappedExercises, ...state.swappedExercises };
                     localStorage.setItem('swapped_exercises', JSON.stringify(state.swappedExercises));
                 }
 
-                // Restore workout history / streak
-                if (cloudData.workoutHistory && Array.isArray(cloudData.workoutHistory) && cloudData.workoutHistory.length > 0) {
+                if (cloudData.workoutHistory && Array.isArray(cloudData.workoutHistory)) {
                     const localHistory = JSON.parse(localStorage.getItem('workout_history') || '[]');
                     const combined = [...cloudData.workoutHistory];
                     localHistory.forEach(lh => {
@@ -1046,7 +1242,6 @@ const app = {
                     state.workoutHistory = combined;
                 }
 
-                // Restore selected program
                 if (cloudData.selectedProgram) {
                     state.currentProgramId = cloudData.selectedProgram;
                     localStorage.setItem('selected_program', cloudData.selectedProgram);
@@ -1060,17 +1255,51 @@ const app = {
     },
 
     // --- 5. PROGRESSIVE OVERLOAD ADVISOR & WEIGHT TRACKING ---
+    getLiftMetricForExercise: (ex) => {
+        if (!ex) return null;
+        const name = `${ex.name_en || ''} ${ex.name_fa || ''}`.toLowerCase();
+        if (/bench press|پرس سینه/i.test(name) && !/incline|بالا سینه|بالاسینه/i.test(name)) return 'bench';
+        if (/squat|اسکات|leg press|پرس پا/i.test(name)) return 'squat';
+        if (/deadlift|ددلیفت|rdl/i.test(name)) return 'deadlift';
+        return null;
+    },
+
+    recordWeightHistoryEntry: (ex, numVal) => {
+        const metric = app.getLiftMetricForExercise(ex);
+        if (!metric || isNaN(numVal) || numVal <= 0) return;
+        const todayStr = formatLocalDate();
+        if (!state.weightHistory || typeof state.weightHistory !== 'object') {
+            state.weightHistory = {};
+        }
+        const list = Array.isArray(state.weightHistory[metric]) ? state.weightHistory[metric] : [];
+        const existing = list.find(item => item.date === todayStr);
+        if (existing) {
+            existing.value = numVal;
+        } else {
+            list.push({ date: todayStr, value: numVal });
+        }
+        list.sort((a, b) => a.date.localeCompare(b.date));
+        state.weightHistory[metric] = list.slice(-24);
+        localStorage.setItem('workout_weight_history', JSON.stringify(state.weightHistory));
+    },
+
     saveWeight: (exerciseCode, value) => {
         const prog = state.currentProgramId || 'arnold_hybrid';
         const day = state.currentParam || 'day1';
         const fullKey = `${prog}_${day}_${exerciseCode}`;
-        state.loggedWeights[fullKey] = value;
-        state.loggedWeights[exerciseCode] = value; // fallback
+        if (value === '' || value === null || value === undefined) {
+            delete state.loggedWeights[fullKey];
+        } else {
+            state.loggedWeights[fullKey] = value;
+        }
         localStorage.setItem('workout_weights', JSON.stringify(state.loggedWeights));
         
-        // Dynamically update the overload chip for this exercise if weight changes
         const currentEx = app.findExerciseByCode(exerciseCode);
         if (currentEx) {
+            const numVal = parseFloat(value);
+            if (!isNaN(numVal) && numVal > 0) {
+                app.recordWeightHistoryEntry(currentEx, numVal);
+            }
             const chip = document.getElementById(`overload-chip-${exerciseCode}`);
             if (chip) {
                 const ov = app.calculateOverload(currentEx, value);
@@ -1082,6 +1311,11 @@ const app = {
                         <span class="overload-spark">⚡</span>
                         <span class="overload-val">${ov.target}kg</span>
                         <span class="overload-diff">+${ov.diff}</span>`;
+                } else {
+                    chip.className = 'overload-chip hint';
+                    chip.title = 'ثبت وزنه اولیه برای دریافت پیشنهاد اضافه بار';
+                    chip.onclick = null;
+                    chip.innerHTML = `<span class="overload-spark">💡</span> اضافه بار`;
                 }
             }
         }
@@ -1092,10 +1326,7 @@ const app = {
         const prog = state.currentProgramId || 'arnold_hybrid';
         const day = state.currentParam || 'day1';
         const fullKey = `${prog}_${day}_${exerciseCode}`;
-        if (state.loggedWeights[fullKey] !== undefined) {
-            return state.loggedWeights[fullKey];
-        }
-        return state.loggedWeights[exerciseCode] || '';
+        return state.loggedWeights[fullKey] !== undefined ? state.loggedWeights[fullKey] : '';
     },
 
     calculateOverload: (ex, currentWeightStr) => {
@@ -1137,6 +1368,15 @@ const app = {
         return null;
     },
 
+    getSwapTypeClass: (type = '') => {
+        if (/دمبل/i.test(type)) return 'type-dumbbell';
+        if (/سیمکش|سیم‌کش/i.test(type)) return 'type-cable';
+        if (/دستگاه/i.test(type)) return 'type-machine';
+        if (/وزن بدن/i.test(type)) return 'type-bodyweight';
+        if (/هالتر/i.test(type)) return 'type-barbell';
+        return '';
+    },
+
     findSwapCategory: (nameFa = '', nameEn = '') => {
         const query = `${nameFa} ${nameEn}`.toLowerCase();
         for (const [catKey, catData] of Object.entries(SWAP_CATALOG)) {
@@ -1144,7 +1384,7 @@ const app = {
                 return catData;
             }
         }
-        return SWAP_CATALOG["bench_press"]; // intelligent fallback
+        return null;
     },
 
     openSmartSwap: (exerciseCode) => {
@@ -1179,34 +1419,50 @@ const app = {
             }
         }
 
-        const catData = app.findSwapCategory(ex.name_fa, ex.name_en);
+        const lookupFa = (ex.original_data && ex.original_data.name_fa) || ex.name_fa;
+        const lookupEn = (ex.original_data && ex.original_data.name_en) || ex.name_en;
+        const catData = app.findSwapCategory(lookupFa, lookupEn);
         const alts = (catData && catData.alternatives) ? catData.alternatives : [];
 
         let html = '';
-        alts.forEach((alt, idx) => {
-            html += `
-            <div class="swap-option-card" onclick="app.applySwap('${escapeHtml(exerciseCode)}', ${idx})">
-                <div class="swap-opt-top">
-                    <div class="swap-opt-titles">
-                        <strong class="swap-opt-fa">${escapeHtml(alt.name_fa)}</strong>
-                        <span class="swap-opt-en">${escapeHtml(alt.name_en)}</span>
-                    </div>
-                    <span class="swap-type-pill type-${escapeHtml(alt.type)}">${escapeHtml(alt.type)}</span>
-                </div>
-                <p class="swap-opt-note">${escapeHtml(alt.note)}</p>
-                <div class="swap-opt-footer">
-                    <span class="swap-opt-reps">تارگت: ${alt.sets} ست × ${alt.reps}</span>
-                    <button type="button" class="btn-choose-swap">انتخاب این حرکت ⚡</button>
-                </div>
+        if (alts.length === 0) {
+            html = `
+            <div class="swap-current-box" style="text-align:center; padding:18px;">
+                <p style="margin:0; font-size:0.84rem; color:var(--text-secondary);">
+                    جایگزین از‌پیش‌تعریف‌شده‌ای برای این حرکت در کاتالوگ موجود نیست. از دکمه زیر برای دریافت پیشنهاد اختصاصی از مربی هوشمند استفاده کنید.
+                </p>
             </div>`;
-        });
+        } else {
+            alts.forEach((alt, idx) => {
+                const typeClass = app.getSwapTypeClass(alt.type);
+                html += `
+                <div class="swap-option-card" onclick="app.applySwap('${escapeHtml(exerciseCode)}', ${idx})">
+                    <div class="swap-opt-top">
+                        <div class="swap-opt-titles">
+                            <strong class="swap-opt-fa">${escapeHtml(alt.name_fa)}</strong>
+                            <span class="swap-opt-en">${escapeHtml(alt.name_en)}</span>
+                        </div>
+                        <span class="swap-type-pill ${typeClass}">${escapeHtml(alt.type)}</span>
+                    </div>
+                    <p class="swap-opt-note">${escapeHtml(alt.note)}</p>
+                    <div class="swap-opt-footer">
+                        <span class="swap-opt-reps">تارگت: ${alt.sets} ست × ${alt.reps}</span>
+                        <button type="button" class="btn-choose-swap">انتخاب این حرکت ⚡</button>
+                    </div>
+                </div>`;
+            });
+        }
 
         optionsContainer.innerHTML = html;
 
         if (aiCustomBtn) {
             aiCustomBtn.onclick = () => {
                 app.closeAllModals();
-                const q = `دستگاه یا تجهیزات حرکت «${ex.name_fa} (${ex.name_en})» در باشگاه پر و اشغال است یا می‌خواهم جایگزین کنم. با توجه به شرایط بدنی من (شانه چپ حساس، بدون اسکات آزاد)، ۲ الی ۳ حرکت جایگزین عالی با دمبل یا سیمکش پیشنهاد بده همراه با دلیل بیومکانیکی کوتاه.`;
+                const assessment = JSON.parse(localStorage.getItem('user_assessment') || '{}');
+                const injuryNote = (assessment.injury_history && assessment.injury_history.trim() && assessment.injury_history.trim() !== 'ندارد')
+                    ? `با توجه به سابقه آسیب‌دیدگی من (${assessment.injury_history.trim()})، `
+                    : '';
+                const q = `دستگاه یا تجهیزات حرکت «${ex.name_fa} (${ex.name_en})» در باشگاه پر و اشغال است یا می‌خواهم جایگزین کنم. ${injuryNote}۲ الی ۳ حرکت جایگزین عالی با دمبل یا سیمکش پیشنهاد بده همراه با دلیل بیومکانیکی کوتاه.`;
                 app.askAI(null, q);
             };
         }
@@ -1219,7 +1475,9 @@ const app = {
         const ex = app.findExerciseByCode(exerciseCode);
         if (!ex) return;
 
-        const catData = app.findSwapCategory(ex.name_fa, ex.name_en);
+        const lookupFa = (ex.original_data && ex.original_data.name_fa) || ex.name_fa;
+        const lookupEn = (ex.original_data && ex.original_data.name_en) || ex.name_en;
+        const catData = app.findSwapCategory(lookupFa, lookupEn);
         if (!catData || !catData.alternatives || !catData.alternatives[altIdx]) return;
         const selectedAlt = catData.alternatives[altIdx];
 
@@ -1334,37 +1592,13 @@ const app = {
 
     // --- 7. WORKOUT STREAK & ACTIVITY HEATMAP ---
     getWorkoutHistory: () => {
-        let hist = JSON.parse(localStorage.getItem('workout_history') || 'null');
-        if (!hist || hist.length === 0) {
-            hist = app.seedInitialHistory();
-            localStorage.setItem('workout_history', JSON.stringify(hist));
-        }
-        return hist;
+        const hist = JSON.parse(localStorage.getItem('workout_history') || '[]');
+        state.workoutHistory = Array.isArray(hist) ? hist : [];
+        return state.workoutHistory;
     },
 
-    seedInitialHistory: () => {
-        const sessions = [];
-        const now = new Date();
-        const daysAgo = [22, 20, 18, 17, 15, 13, 11, 10, 8, 6, 4, 3, 1];
-        daysAgo.forEach((ago, idx) => {
-            const d = new Date(now.getTime() - ago * 24 * 60 * 60 * 1000);
-            const y = d.getFullYear();
-            const m = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            sessions.push({
-                date: `${y}-${m}-${day}`,
-                programId: state.currentProgramId || 'arnold_hybrid',
-                dayId: `day${(idx % 5) + 1}`,
-                volume: 5200 + ((idx * 400) % 3200),
-                timestamp: d.getTime()
-            });
-        });
-        return sessions;
-    },
-
-    recordWorkoutCompletion: (dayId, volume = 6500) => {
-        const today = new Date();
-        const dateStr = today.toISOString().split('T')[0];
+    recordWorkoutCompletion: (dayId, volume = 0) => {
+        const dateStr = formatLocalDate(new Date());
         const history = app.getWorkoutHistory();
         const existingIdx = history.findIndex(h => h.date === dateStr);
         
@@ -1380,16 +1614,18 @@ const app = {
                 timestamp: Date.now()
             });
         }
+        state.workoutHistory = history;
         localStorage.setItem('workout_history', JSON.stringify(history));
         app.updateHeaderStreak();
         app.syncUserDataToCloud();
         if (state.currentView === 'profile') {
             app.renderHeatmap();
+            app.renderProgressChart();
         }
     },
 
     toggleTodayWorkout: () => {
-        const todayStr = new Date().toISOString().split('T')[0];
+        const todayStr = formatLocalDate(new Date());
         let history = app.getWorkoutHistory();
         const idx = history.findIndex(h => h.date === todayStr);
         if (idx >= 0) {
@@ -1399,10 +1635,11 @@ const app = {
                 date: todayStr,
                 programId: state.currentProgramId || 'arnold_hybrid',
                 dayId: state.currentParam || 'day1',
-                volume: 6800,
+                volume: 0,
                 timestamp: Date.now()
             });
         }
+        state.workoutHistory = history;
         localStorage.setItem('workout_history', JSON.stringify(history));
         playAudioCue('go');
         app.updateHeaderStreak();
@@ -1417,14 +1654,14 @@ const app = {
         let currentStreak = 0;
         const now = new Date();
         let checkDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const todayStr = checkDate.toISOString().split('T')[0];
+        const todayStr = formatLocalDate(checkDate);
         
         if (!dateSet.has(todayStr)) {
             checkDate.setDate(checkDate.getDate() - 1);
         }
         
         while (true) {
-            const dStr = checkDate.toISOString().split('T')[0];
+            const dStr = formatLocalDate(checkDate);
             if (dateSet.has(dStr)) {
                 currentStreak++;
                 checkDate.setDate(checkDate.getDate() - 1);
@@ -1436,14 +1673,14 @@ const app = {
         const sortedDates = Array.from(dateSet).sort();
         let maxStreak = 0;
         let tempStreak = 0;
-        let prevTime = null;
+        let prevDate = null;
         
         sortedDates.forEach(ds => {
-            const dt = new Date(ds).getTime();
-            if (prevTime === null) {
+            const dt = parseLocalDate(ds);
+            if (prevDate === null) {
                 tempStreak = 1;
             } else {
-                const diffDays = Math.round((dt - prevTime) / (1000 * 60 * 60 * 24));
+                const diffDays = Math.round((dt.getTime() - prevDate.getTime()) / (1000 * 60 * 60 * 24));
                 if (diffDays === 1) {
                     tempStreak++;
                 } else if (diffDays > 1) {
@@ -1451,14 +1688,14 @@ const app = {
                 }
             }
             if (tempStreak > maxStreak) maxStreak = tempStreak;
-            prevTime = dt;
+            prevDate = dt;
         });
         
         if (currentStreak > maxStreak) maxStreak = currentStreak;
         if (maxStreak === 0 && history.length > 0) maxStreak = 1;
 
-        const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
-        const workoutsLast30Days = history.filter(h => (new Date(h.date).getTime()) >= thirtyDaysAgo).length;
+        const thirtyDaysAgo = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 30).getTime();
+        const workoutsLast30Days = history.filter(h => parseLocalDate(h.date).getTime() >= thirtyDaysAgo).length;
         const consistencyRate = Math.min(100, Math.round((workoutsLast30Days / 20) * 100));
 
         return {
@@ -1507,7 +1744,7 @@ const app = {
             footEl.innerText = stats.consistencyRate >= 80 ? 'عالی و متعهد ⚡' : 'در حال رشد 🌱';
         }
 
-        const todayStr = new Date().toISOString().split('T')[0];
+        const todayStr = formatLocalDate(new Date());
         const isTodayDone = !!historyMap[todayStr];
         const btnText = document.getElementById('logTodayText');
         const btnIcon = document.getElementById('logTodayIcon');
@@ -1532,12 +1769,12 @@ const app = {
 
         const cells = [];
         for (let i = totalDays - 1; i >= 0; i--) {
-            const d = new Date(endDate.getTime() - i * 24 * 60 * 60 * 1000);
-            const dStr = d.toISOString().split('T')[0];
+            const d = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate() - i);
+            const dStr = formatLocalDate(d);
             const record = historyMap[dStr];
             let lvl = 0;
             if (record) {
-                const v = record.volume || 4000;
+                const v = record.volume || 0;
                 if (v > 7500) lvl = 3;
                 else if (v > 3500) lvl = 2;
                 else lvl = 1;
@@ -1545,15 +1782,34 @@ const app = {
             cells.push({ date: d, dateStr: dStr, record, level: lvl });
         }
 
+        // Populate 12-week month header labels
+        const monthsRow = document.getElementById('heatmapMonthsRow');
+        if (monthsRow) {
+            const monthFmt = new Intl.DateTimeFormat('fa-IR', { month: 'short' });
+            let mHtml = '';
+            let lastMonth = '';
+            for (let w = 0; w < 12; w++) {
+                const weekCell = cells[w * 7];
+                const mName = weekCell ? monthFmt.format(weekCell.date) : '';
+                if (mName !== lastMonth) {
+                    mHtml += `<span class="heatmap-month-label">${escapeHtml(mName)}</span>`;
+                    lastMonth = mName;
+                } else {
+                    mHtml += `<span class="heatmap-month-label"></span>`;
+                }
+            }
+            monthsRow.innerHTML = mHtml;
+        }
+
         let html = '';
         cells.forEach(c => {
             const isToday = c.dateStr === todayStr;
             html += `
             <div class="heatmap-cell lvl-${c.level} ${isToday ? 'is-today' : ''}" 
-                 data-date="${c.dateStr}" 
+                 data-date="${escapeHtml(c.dateStr)}" 
                  data-level="${c.level}"
-                 onclick="app.onHeatmapCellClick('${c.dateStr}', ${c.level})" 
-                 title="${c.dateStr}"></div>`;
+                 onclick="app.onHeatmapCellClick('${escapeHtml(c.dateStr)}', ${c.level})" 
+                 title="${escapeHtml(c.dateStr)}"></div>`;
         });
         grid.innerHTML = html;
     },
@@ -1561,12 +1817,14 @@ const app = {
     onHeatmapCellClick: (dateStr, level) => {
         const info = document.getElementById('heatmapSelectedInfo');
         if (!info) return;
+        const safeDate = escapeHtml(dateStr);
         const history = app.getWorkoutHistory();
         const item = history.find(h => h.date === dateStr);
         if (item) {
-            info.innerHTML = `🗓️ <strong>${dateStr}</strong>: جلسه تمرینی ثبت شده | تناژ تخمینی: <strong>${(item.volume || 0).toLocaleString('fa-IR')} kg</strong>`;
+            const volText = item.volume > 0 ? `${item.volume.toLocaleString('fa-IR')} kg` : 'ثبت دستی';
+            info.innerHTML = `🗓️ <strong>${safeDate}</strong>: جلسه تمرینی ثبت شده | تناژ: <strong>${escapeHtml(volText)}</strong>`;
         } else {
-            info.innerHTML = `🗓️ <strong>${dateStr}</strong>: روز استراحت و ریکاوری عضلانی (Rest Day)`;
+            info.innerHTML = `🗓️ <strong>${safeDate}</strong>: روز استراحت و ریکاوری عضلانی (Rest Day)`;
         }
     },
 
@@ -1580,35 +1838,34 @@ const app = {
     },
 
     getChartDataForMetric: (metric, assessment) => {
-        const baseBench = parseFloat(assessment.record_bench) || 75;
-        const baseSquat = parseFloat(assessment.record_squat) || 95;
-        const baseDeadlift = parseFloat(assessment.record_deadlift) || 115;
-        
-        const labels = ["هفته ۱", "هفته ۲", "هفته ۳", "هفته ۴", "هفته ۵", "هفته ۶", "جلسه اخیر"];
-        
         if (metric === 'volume') {
-            return [
-                { label: "هفته ۱", value: 5200 },
-                { label: "هفته ۲", value: 5650 },
-                { label: "هفته ۳", value: 5900 },
-                { label: "هفته ۴", value: 6400 },
-                { label: "هفته ۵", value: 6750 },
-                { label: "هفته ۶", value: 7200 },
-                { label: "جلسه اخیر", value: 7600 }
-            ];
+            const history = app.getWorkoutHistory()
+                .filter(h => Number(h.volume) > 0)
+                .sort((a, b) => a.date.localeCompare(b.date))
+                .slice(-10);
+            return history.map(h => ({
+                label: formatShortPersianDate(h.date),
+                value: Math.round(Number(h.volume))
+            }));
         }
 
-        let base = baseBench;
-        if (metric === 'squat') base = baseSquat;
-        else if (metric === 'deadlift') base = baseDeadlift;
+        const wh = state.weightHistory || {};
+        const entries = Array.isArray(wh[metric]) ? [...wh[metric]] : [];
+        const points = entries
+            .filter(e => !isNaN(parseFloat(e.value)) && parseFloat(e.value) > 0)
+            .sort((a, b) => a.date.localeCompare(b.date))
+            .slice(-10)
+            .map(e => ({
+                label: formatShortPersianDate(e.date),
+                value: parseFloat(e.value)
+            }));
 
-        const data = [];
-        const increments = [-6, -4, -2.5, -1, +1, +2.5, +4];
-        labels.forEach((lbl, i) => {
-            const val = parseFloat((base + increments[i]).toFixed(1));
-            data.push({ label: lbl, value: Math.max(20, val) });
-        });
-        return data;
+        const baseKey = metric === 'bench' ? 'record_bench' : (metric === 'squat' ? 'record_squat' : 'record_deadlift');
+        const baseVal = parseFloat(assessment[baseKey]);
+        if (points.length === 0 && !isNaN(baseVal) && baseVal > 0) {
+            points.push({ label: 'رکورد پایه', value: baseVal });
+        }
+        return points;
     },
 
     renderProgressChart: () => {
@@ -1630,7 +1887,37 @@ const app = {
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, width, height);
 
-        if (data.length < 2) return;
+        const peakEl = document.getElementById('chartPeakVal');
+        const cur1rmEl = document.getElementById('chartCurrent1RM');
+        const overNextEl = document.getElementById('chartOverloadNext');
+
+        if (data.length < 2) {
+            const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+            ctx.fillStyle = isDark ? '#a1a1aa' : '#52525b';
+            ctx.font = '13px Vazirmatn, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const msg = data.length === 1
+                ? `تنها ۱ رکورد ثبت شده (${data[0].value} kg). با ثبت جلسات بعدی نمودار رسم می‌شود.`
+                : 'هنوز داده‌ای برای این شاخص ثبت نشده است. وزنه‌ها را در تمرین ثبت کنید.';
+            ctx.fillText(msg, width / 2, height / 2);
+
+            if (data.length === 1) {
+                const v = data[0].value;
+                const unit = metric === 'volume' ? 'kg کل' : 'kg';
+                if (peakEl) peakEl.innerText = `${v} ${unit}`;
+                if (cur1rmEl) cur1rmEl.innerText = metric === 'volume' ? `${Math.round(v).toLocaleString('fa-IR')} kg` : `${Math.round(v * 1.05)} kg`;
+                if (overNextEl) overNextEl.innerText = metric === 'volume' ? '+۵۰۰ kg تناژ' : '+۲.۵ kg';
+            } else {
+                if (peakEl) peakEl.innerText = '—';
+                if (cur1rmEl) cur1rmEl.innerText = '—';
+                if (overNextEl) overNextEl.innerText = '—';
+            }
+            canvas.onmousemove = null;
+            canvas.ontouchstart = null;
+            canvas.ontouchmove = null;
+            return;
+        }
 
         const padLeft = 46;
         const padRight = 24;
@@ -1747,13 +2034,13 @@ const app = {
         const est1RM = metric === 'volume' ? `${Math.round(lastVal).toLocaleString('fa-IR')} kg` : `${Math.round(lastVal * 1.05)} kg`;
         const overloadNext = metric === 'volume' ? '+۵۰۰ kg تناژ' : '+۲.۵ kg';
 
-        const peakEl = document.getElementById('chartPeakVal');
-        const cur1rmEl = document.getElementById('chartCurrent1RM');
-        const overNextEl = document.getElementById('chartOverloadNext');
+        const peakEl2 = document.getElementById('chartPeakVal');
+        const cur1rmEl2 = document.getElementById('chartCurrent1RM');
+        const overNextEl2 = document.getElementById('chartOverloadNext');
 
-        if (peakEl) peakEl.innerText = `${peakVal} ${unit}`;
-        if (cur1rmEl) cur1rmEl.innerText = est1RM;
-        if (overNextEl) overNextEl.innerText = overloadNext;
+        if (peakEl2) peakEl2.innerText = `${peakVal} ${unit}`;
+        if (cur1rmEl2) cur1rmEl2.innerText = est1RM;
+        if (overNextEl2) overNextEl2.innerText = overloadNext;
 
         canvas.onmousemove = (e) => app.handleChartHover(e, canvas, points, metric);
         canvas.ontouchstart = (e) => app.handleChartHover(e.touches[0], canvas, points, metric);
@@ -1798,12 +2085,64 @@ const app = {
         }
     },
 
-    // --- 9. VIEWS SETUP ---
+    // --- 9. VIEWS SETUP & SESSION PROGRESS ---
+    getSessionProgressKey: () => {
+        const prog = state.currentProgramId || 'arnold_hybrid';
+        const day = state.currentParam || 'day1';
+        return `${prog}_${day}_${formatLocalDate(new Date())}`;
+    },
+
+    saveSessionProgress: () => {
+        const key = app.getSessionProgressKey();
+        const progress = {};
+        document.querySelectorAll('.exercise-module').forEach(card => {
+            const code = card.dataset.code;
+            const completed = parseInt(card.dataset.completed, 10) || 0;
+            if (code && completed > 0) {
+                progress[code] = completed;
+            }
+        });
+        if (!state.sessionProgress || typeof state.sessionProgress !== 'object') {
+            state.sessionProgress = {};
+        }
+        state.sessionProgress[key] = progress;
+        localStorage.setItem('workout_session_progress', JSON.stringify(state.sessionProgress));
+    },
+
+    undoSet: (event, tileEl) => {
+        if (event) event.stopPropagation();
+        if (state.isTimerRunning) return;
+        const card = tileEl.closest('.exercise-module');
+        if (!card) return;
+        let completed = parseInt(card.dataset.completed, 10) || 0;
+        const total = parseInt(card.dataset.sets, 10) || 0;
+        if (completed <= 0) return;
+
+        completed--;
+        card.dataset.completed = completed;
+        const tiles = card.querySelectorAll('.set-tile');
+        tiles.forEach((t, idx) => {
+            t.classList.toggle('done', idx < completed);
+            t.classList.remove('active-next');
+        });
+
+        document.querySelectorAll('.exercise-module.active-move, .exercise-module.superset-next').forEach(c => {
+            if (c !== card && parseInt(c.dataset.completed, 10) < parseInt(c.dataset.sets, 10)) {
+                deactivateCard(c);
+            }
+        });
+        card.classList.remove('completed');
+        activateCard(card, false);
+        app.saveSessionProgress();
+        playAudioCue('tick');
+    },
+
     setupWorkoutView: (dayId) => {
         const container = document.getElementById('workout-dynamic-content');
         if (!container || !state.workouts) return; 
         
         const activeDayId = dayId || Object.keys(state.workouts)[0] || 'day1';
+        state.currentParam = activeDayId;
         const dayData = state.workouts[activeDayId];
         if (!dayData) return;
 
@@ -1822,6 +2161,8 @@ const app = {
                 exercises: dayData.exercises || []
             }
         ];
+
+        const savedSession = (state.sessionProgress && state.sessionProgress[app.getSessionProgressKey()]) || {};
 
         let html = '';
         parts.forEach(part => {
@@ -1844,10 +2185,13 @@ const app = {
                     }
                 }
                 
-                // Tactical tactile set tiles (1, 2, 3, 4)
+                const completedCount = Math.min(ex.sets, parseInt(savedSession[ex.code], 10) || 0);
+
+                // Tactical tactile set tiles (1, 2, 3, 4) with click-to-undo on done tiles
                 let tilesHtml = '<div class="set-tiles-row">';
                 for (let i = 0; i < ex.sets; i++) {
-                    tilesHtml += `<div class="set-tile" data-set="${i+1}">${i+1}</div>`;
+                    const isDone = i < completedCount;
+                    tilesHtml += `<div class="set-tile ${isDone ? 'done' : ''}" data-set="${i+1}" ${isDone ? 'onclick="app.undoSet(event, this)" title="برای لغو این ست کلیک کنید"' : ''}>${i+1}</div>`;
                 }
                 tilesHtml += '</div>';
 
@@ -1874,12 +2218,14 @@ const app = {
                 }
 
                 const isSwapped = !!ex.is_swapped;
+                const isCardDone = completedCount >= ex.sets;
 
                 html += `
-                <article class="exercise-module locked ${isSwapped ? 'is-swapped-exercise' : ''}" 
+                <article class="exercise-module ${isCardDone ? 'completed' : 'locked'} ${isSwapped ? 'is-swapped-exercise' : ''}" 
                     data-code="${escapeHtml(ex.code)}" 
                     data-sets="${ex.sets}" 
-                    data-completed="0" 
+                    data-reps="${escapeHtml(String(ex.reps || ''))}"
+                    data-completed="${completedCount}" 
                     data-rest="${ex.rest !== undefined ? ex.rest : 60}" 
                     ${isTime ? `data-time="${timeSeconds}"` : ''} 
                     onclick="app.handleClick(this)">
@@ -1945,10 +2291,11 @@ const app = {
 
         container.innerHTML = html;
 
-        // Activate the first exercise module
-        const allCards = container.querySelectorAll('.exercise-module');
-        if (allCards.length > 0) {
-            activateCard(allCards[0], false);
+        // Activate the first unfinished exercise module
+        const allCards = Array.from(container.querySelectorAll('.exercise-module'));
+        const firstUnfinished = allCards.find(c => !c.classList.contains('completed'));
+        if (firstUnfinished) {
+            activateCard(firstUnfinished, false);
         }
     },
 
@@ -1961,14 +2308,21 @@ const app = {
         if (profileContainer) profileContainer.style.display = 'none';
 
         if (!savedData || Object.keys(savedData).length === 0) {
+            if (!state.currentUser || state.currentUser.isGuest || !state.currentUser.phone) {
+                if (emptyState) {
+                    emptyState.style.display = 'block';
+                }
+                return;
+            }
+
             if (emptyState) {
                 emptyState.innerHTML = `<h3 style="color:var(--text-secondary); text-align:center; padding-top:30px; font-size:0.95rem;">در حال همگام‌سازی با سرور...</h3>`;
                 emptyState.style.display = 'block';
             }
 
             try {
-                const phone = state.currentUser ? state.currentUser.phone : '';
-                const res = await fetch(`${state.gasUrl}?action=getAssessment&phone=${phone}`);
+                const tokenParam = state.currentUser.token ? `&token=${encodeURIComponent(state.currentUser.token)}` : '';
+                const res = await fetch(`${state.gasUrl}?action=getAssessment&phone=${encodeURIComponent(state.currentUser.phone)}${tokenParam}`);
                 const result = await res.json();
                 
                 if (result.status === "success" && result.data) {
@@ -2008,16 +2362,6 @@ const app = {
             progDescEl.innerText = state.programInfo ? (state.programInfo.description || '') : '—';
         }
 
-        if (profileContainer && !document.getElementById('logout-btn')) {
-            const logoutBtn = document.createElement('button');
-            logoutBtn.type = 'button';
-            logoutBtn.id = 'logout-btn';
-            logoutBtn.className = 'btn-logout';
-            logoutBtn.innerHTML = 'خروج از حساب کاربری';
-            logoutBtn.onclick = app.logout;
-            profileContainer.appendChild(logoutBtn);
-        }
-
         const dict = {
             "surplus": "حجم (مازاد)", "maintenance": "تثبیت", "deficit": "کات (نقصان)",
             "chest": "سینه", "back": "پشت", "legs": "پاها", "arms": "دست‌ها", "shoulders": "سرشانه", "calves": "ساق", "none": "هیچکدام",
@@ -2025,6 +2369,7 @@ const app = {
         };
         const t = (val) => dict[val] || val || '-';
 
+        const injuryText = (savedData.injury_history || '').trim();
         const elements = {
             'val-age': `${savedData.age || '-'} سال`,
             'val-weight': `${savedData.weight || '-'} kg`,
@@ -2039,12 +2384,18 @@ const app = {
             'val-sleep': `${savedData.avg_sleep || '-'} ساعت`,
             'val-stubborn': t(savedData.stubborn_muscle),
             'val-hamstring': t(savedData.hamstring_toe_touch),
-            'val-injury': savedData.injury_history || 'ندارد'
+            'val-injury': injuryText || 'ندارد'
         };
 
         for (const [id, value] of Object.entries(elements)) {
             const el = document.getElementById(id);
             if (el) el.innerText = value;
+        }
+
+        const injuryEl = document.getElementById('val-injury');
+        if (injuryEl) {
+            const hasInjury = injuryText.length > 0 && injuryText !== 'ندارد';
+            injuryEl.classList.toggle('injury-alert', hasInjury);
         }
 
         app.renderHeatmap();
@@ -2062,11 +2413,12 @@ const app = {
         });
     },
 
-    // --- 7. REST TIMER & AUDIO ---
+    // --- 10. REST TIMER & AUDIO ---
     skipRest: () => {
         clearInterval(state.restTimer);
         state.restTimer = null;
         state.restTimeRemaining = 0;
+        document.body.classList.remove('rest-active');
         const w = document.getElementById('restWidget');
         if(w) w.classList.remove('show');
     },
@@ -2082,7 +2434,7 @@ const app = {
         }
     },
 
-    // --- 8. MODALS & BACKDROP ---
+    // --- 11. MODALS & BACKDROP ---
     closeAllModals: () => {
         const sm = document.getElementById('settingsModal');
         const cm = document.getElementById('celebrationModal');
@@ -2143,10 +2495,10 @@ const app = {
 
             if (detected) {
                 app.toggleSettings();
-                alert(`اتصال هوش مصنوعی با موفقیت برقرار شد! ✨\nمدل فعال: ${detected.replace(/^models\//, '')}`);
+                app.showToast(`اتصال برقرار شد! مدل فعال: ${detected.replace(/^models\//, '')}`, 'success');
             } else {
                 app.toggleSettings();
-                alert('کلید ذخیره شد.');
+                app.showToast('کلید ذخیره شد.', 'info');
             }
         } else {
             localStorage.removeItem('gemini_api_key');
@@ -2154,15 +2506,17 @@ const app = {
             state.apiKey = "";
             if (statusEl) statusEl.style.display = 'none';
             app.toggleSettings();
-            alert('کلید هوش مصنوعی پاک شد.');
+            app.showToast('کلید هوش مصنوعی پاک شد.', 'info');
         }
     },
 
     detectBestGeminiModel: async (apiKey) => {
         if (!apiKey) return null;
         try {
-            const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`;
-            const res = await fetch(listUrl);
+            const listUrl = `https://generativelanguage.googleapis.com/v1beta/models`;
+            const res = await fetch(listUrl, {
+                headers: { 'x-goog-api-key': apiKey }
+            });
             if (res.ok) {
                 const data = await res.json();
                 if (data.models && Array.isArray(data.models)) {
@@ -2208,10 +2562,32 @@ const app = {
         return fallback;
     },
 
+    calculateSessionVolume: () => {
+        let total = 0;
+        document.querySelectorAll('.exercise-module').forEach(card => {
+            const code = card.dataset.code;
+            const completed = parseInt(card.dataset.completed, 10) || 0;
+            if (!code || completed <= 0) return;
+            const weight = parseFloat(app.getSavedWeight(code));
+            if (isNaN(weight) || weight <= 0) return;
+            const repsStr = card.dataset.reps || '10';
+            const nums = repsStr.match(/\d+/g);
+            let avgReps = 10;
+            if (nums && nums.length >= 2) {
+                avgReps = (parseInt(nums[0], 10) + parseInt(nums[1], 10)) / 2;
+            } else if (nums && nums.length === 1) {
+                avgReps = parseInt(nums[0], 10);
+            }
+            total += completed * avgReps * weight;
+        });
+        return Math.round(total);
+    },
+
     triggerCelebration: () => {
         playAudioCue('go');
         if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-        app.recordWorkoutCompletion(state.currentParam);
+        const totalVolume = app.calculateSessionVolume();
+        app.recordWorkoutCompletion(state.currentParam, totalVolume);
         const cm = document.getElementById('celebrationModal');
         const mb = document.getElementById('modalBackdrop');
         if (cm) cm.classList.add('open');
@@ -2222,7 +2598,7 @@ const app = {
         app.closeAllModals();
     },
 
-    // --- 9. THEME CONTROLLER ---
+    // --- 12. THEME CONTROLLER ---
     toggleTheme: () => {
         const html = document.documentElement;
         const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -2230,6 +2606,9 @@ const app = {
         localStorage.setItem('theme', next);
         app.updateMetaColor(next);
         app.updateThemeIcon(next);
+        if (state.currentView === 'profile') {
+            app.renderProgressChart();
+        }
     },
 
     updateMetaColor: (theme) => {
@@ -2249,7 +2628,7 @@ const app = {
         app.updateThemeIcon(savedTheme);
     },
 
-    // --- 10. AI ASSISTANT & QUICK CHIPS ---
+    // --- 13. AI ASSISTANT & QUICK CHIPS ---
     toggleChat: () => document.getElementById('chatWindow').classList.toggle('open'),
     
     sendQuickPrompt: (promptText) => {
@@ -2272,7 +2651,7 @@ const app = {
         
         if (!state.apiKey) {
             app.toggleSettings();
-            alert('لطفاً ابتدا کلید API جمینای خود را در تنظیمات (⚙️) وارد کنید.');
+            app.showToast('لطفاً ابتدا کلید API جمینای خود را در تنظیمات (⚙️) وارد کنید.', 'warning');
             return;
         }
 
@@ -2324,12 +2703,15 @@ const app = {
 
         for (const candidate of uniqueModels) {
             const cleanModel = candidate.startsWith('models/') ? candidate : `models/${candidate}`;
-            const url = `https://generativelanguage.googleapis.com/v1beta/${cleanModel}:generateContent?key=${state.apiKey}`;
+            const url = `https://generativelanguage.googleapis.com/v1beta/${cleanModel}:generateContent`;
 
             try {
                 const res = await fetch(url, {
                     method: 'POST',
-                    headers: {'Content-Type': 'application/json'},
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-goog-api-key': state.apiKey
+                    },
                     body: JSON.stringify({ 
                         contents: [{ 
                             parts: [{ 
@@ -2384,7 +2766,7 @@ const app = {
         }
     },
 
-    // --- 11. EXERCISE PROGRESSION ---
+    // --- 14. EXERCISE PROGRESSION ---
     handleClick: (card) => {
         if (state.restTimer) {
             const widget = document.getElementById('restWidget');
@@ -2392,6 +2774,21 @@ const app = {
                 widget.style.transform = 'translateX(-50%) scale(1.06)';
                 setTimeout(() => widget.style.transform = 'translateX(-50%) scale(1)', 150);
             }
+            return;
+        }
+
+        if (card.classList.contains('completed')) return;
+
+        // Allow jumping to any locked exercise when equipment is busy
+        if (card.classList.contains('locked')) {
+            if (state.isTimerRunning) return;
+            document.querySelectorAll('.exercise-module.active-move, .exercise-module.superset-next').forEach(c => {
+                if (c !== card && !c.classList.contains('completed')) {
+                    deactivateCard(c);
+                }
+            });
+            initAudio();
+            activateCard(card, false);
             return;
         }
 
@@ -2414,10 +2811,13 @@ const app = {
             if (tiles[completed - 1]) {
                 tiles[completed - 1].classList.remove('active-next');
                 tiles[completed - 1].classList.add('done');
+                tiles[completed - 1].setAttribute('onclick', 'app.undoSet(event, this)');
+                tiles[completed - 1].setAttribute('title', 'برای لغو این ست کلیک کنید');
             }
             if (tiles[completed]) {
                 tiles[completed].classList.add('active-next');
             }
+            app.saveSessionProgress();
             handleSetCompletion(card);
         }
     },
@@ -2445,8 +2845,9 @@ const app = {
 
     loginAsGuest: async () => {
         const guestUser = {
-            fullName: "علی",
-            phone: "مهمان",
+            fullName: "کاربر مهمان",
+            phone: "",
+            isGuest: true,
             assignedProgram: localStorage.getItem('selected_program') || 'arnold_hybrid'
         };
         state.currentUser = guestUser;
@@ -2484,17 +2885,18 @@ const app = {
         let html = '';
         catalog.forEach(prog => {
             const isActive = prog.id === activeId;
+            const safeProgId = escapeHtml(prog.id);
             const tagsHtml = (prog.tags || []).map(t => `<span class="program-tag">${escapeHtml(t)}</span>`).join('');
             
             let daysHtml = '';
             if (prog.daysSummary && prog.daysSummary.length > 0) {
                 daysHtml = `
                 <div class="program-days-accordion">
-                    <button type="button" class="program-days-toggle" onclick="app.toggleDaysAccordion('${prog.id}')">
+                    <button type="button" class="program-days-toggle" onclick="app.toggleDaysAccordion('${safeProgId}')">
                         <span>🗓️ پیش‌نمایش روزهای تمرینی (${prog.daysSummary.length} روز)</span>
-                        <span id="accordion-arrow-${prog.id}">▼</span>
+                        <span id="accordion-arrow-${safeProgId}">▼</span>
                     </button>
-                    <div class="program-days-list" id="accordion-days-${prog.id}">
+                    <div class="program-days-list" id="accordion-days-${safeProgId}">
                         ${prog.daysSummary.map(d => `
                             <div class="program-day-item">
                                 <span class="program-day-item-dot"></span>
@@ -2506,10 +2908,10 @@ const app = {
             }
 
             html += `
-            <article class="program-card ${isActive ? 'is-active' : ''}" id="prog-card-${prog.id}">
+            <article class="program-card ${isActive ? 'is-active' : ''}" id="prog-card-${safeProgId}">
                 <div class="program-card-header">
                     <div class="program-card-title-box">
-                        <span class="program-card-icon">${prog.icon || '🏋️'}</span>
+                        <span class="program-card-icon">${escapeHtml(prog.icon || '🏋️')}</span>
                         <div class="program-titles">
                             <h2 class="program-title-fa">${escapeHtml(prog.name_fa || prog.name)}</h2>
                             <span class="program-title-en">${escapeHtml(prog.name)}</span>
@@ -2535,7 +2937,7 @@ const app = {
                     <div>
                         ${isActive 
                             ? `<button type="button" class="btn-active-prog" onclick="app.navigateTo('workout')">✓ برنامه فعال شما (ورود به تمرین)</button>`
-                            : `<button type="button" class="btn-select-prog" onclick="app.switchProgram('${prog.id}')">⚡ انتخاب و فعال‌سازی این برنامه</button>`
+                            : `<button type="button" class="btn-select-prog" onclick="app.switchProgram('${safeProgId}')">⚡ انتخاب و فعال‌سازی این برنامه</button>`
                         }
                     </div>
                 </div>
@@ -2564,7 +2966,7 @@ const app = {
             const firstDay = (state.workouts && Object.keys(state.workouts)[0]) || 'day1';
             app.navigateTo('workout', firstDay);
         } else {
-            alert('خطا در بارگذاری برنامه تمرینی.');
+            app.showToast('خطا در بارگذاری برنامه تمرینی.', 'error');
         }
     }
 };
@@ -2643,8 +3045,13 @@ function handleSetCompletion(currentCard) {
     if (isSupersetTransition) {
         app.skipRest(); 
     } else {
-        const restTime = parseInt(currentCard.dataset.rest, 10) || 90;
-        startRestTimer(restTime);
+        const parsedRest = parseInt(currentCard.dataset.rest, 10);
+        const restTime = Number.isNaN(parsedRest) ? 90 : parsedRest;
+        if (restTime > 0) {
+            startRestTimer(restTime);
+        } else {
+            app.skipRest();
+        }
     }
 }
 
@@ -2704,7 +3111,12 @@ function stopTimer(card, finished) {
         if (c < parseInt(card.dataset.sets, 10)) { 
             card.dataset.completed = ++c; 
             const tiles = card.querySelectorAll('.set-tile');
-            if (tiles[c-1]) tiles[c-1].classList.add('done'); 
+            if (tiles[c-1]) {
+                tiles[c-1].classList.add('done');
+                tiles[c-1].setAttribute('onclick', 'app.undoSet(event, this)');
+                tiles[c-1].setAttribute('title', 'برای لغو این ست کلیک کنید');
+            }
+            app.saveSessionProgress();
             handleSetCompletion(card); 
         }
     }
@@ -2719,6 +3131,7 @@ function startRestTimer(seconds) {
     
     display.innerText = formatTime(seconds);
     widget.classList.add('show');
+    document.body.classList.add('rest-active');
     
     state.restTimer = setInterval(() => {
         state.restTimeRemaining--;
@@ -2786,9 +3199,13 @@ function playAudioCue(type) {
     }
 }
 
+let _resizeTimeout = null;
 window.addEventListener('resize', () => {
     if (state.currentView === 'profile') {
-        app.renderProgressChart();
+        if (_resizeTimeout) clearTimeout(_resizeTimeout);
+        _resizeTimeout = setTimeout(() => {
+            app.renderProgressChart();
+        }, 150);
     }
 });
 

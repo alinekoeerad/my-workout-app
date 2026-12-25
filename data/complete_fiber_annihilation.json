@@ -103,7 +103,7 @@
             { "code": "5a", "name_en": "Hanging Leg Raise", "name_fa": "زیرشکم خلبانی", "sets": 4, "reps": "12-15", "rest": 0, "note": "سوپرست راست شکمی؛ بدون تاب خوردن و با چرخش لگن به بالا.", "ai_query": "Hanging leg raise form" },
             { "code": "5b", "name_en": "Kneeling Cable Crunch", "name_fa": "کرانچ سیم‌کش", "sets": 4, "reps": "12-15", "rest": 60, "note": "ستون فقرات را گرد کن و با انقباض شکم پایین بیا.", "ai_query": "Kneeling cable crunch" },
             { "code": "6a", "name_en": "Cable Woodchopper", "name_fa": "چوب‌شکن سیم‌کش (پهلو)", "sets": 3, "reps": "12 (each)", "rest": 0, "note": "سوپرست مورب‌ها و عرضی شکم؛ ۱۲ تکرار هر سمت.", "ai_query": "Cable woodchopper" },
-            { "code": "6b", "name_en": "Plank", "name_fa": "پلانک", "sets": 3, "reps": "45s", "rest": 60, "note": "انقباض کامل شکم و باسن تا پایان ۴۵ ثانیه.", "ai_query": "Plank form" }
+            { "code": "6b", "name_en": "Plank", "name_fa": "پلانک", "sets": 3, "time": "45s", "rest": 60, "note": "انقباض کامل شکم و باسن تا پایان ۴۵ ثانیه.", "ai_query": "Plank form" }
           ]
         }
       ]

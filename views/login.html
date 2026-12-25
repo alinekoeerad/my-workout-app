@@ -1,7 +1,7 @@
 <div class="auth-container">
     <div style="text-align: center; margin-bottom: 30px;">
         <h1 style="margin: 0; font-size: 2.5rem;">🦍</h1>
-        <h2 style="color: var(--text); margin-top: 10px;">Smart Coach</h2>
+        <h2 style="color: var(--text-primary); margin-top: 10px;">Smart Coach</h2>
         <p style="color: var(--text-secondary); font-size: 0.9rem;">ورود به سیستم مدیریت تمرینات</p>
     </div>
 
@@ -12,11 +12,11 @@
 
     <form id="form-login" onsubmit="app.login(event)" style="display: block;">
         <div style="text-align: right; margin-bottom: 15px;">
-            <label class="ex-name-fa" style="margin-bottom: 5px;">شماره موبایل:</label>
+            <label for="login-phone" class="form-label">شماره موبایل:</label>
             <input type="tel" name="phone" id="login-phone" class="glass-input" placeholder="09123456789" required autocomplete="tel" dir="ltr">
         </div>
         <div style="text-align: right; margin-bottom: 25px;">
-            <label class="ex-name-fa" style="margin-bottom: 5px;">رمز عبور:</label>
+            <label for="login-password" class="form-label">رمز عبور:</label>
             <input type="password" name="password" id="login-password" class="glass-input" placeholder="********" required autocomplete="current-password" dir="ltr">
         </div>
         <button type="submit" class="save-btn">🚀 ورود به حساب</button>
@@ -24,15 +24,15 @@
 
     <form id="form-signup" onsubmit="app.signup(event)" style="display: none;">
         <div style="text-align: right; margin-bottom: 15px;">
-            <label class="ex-name-fa" style="margin-bottom: 5px;">نام و نام خانوادگی:</label>
+            <label for="signup-fullname" class="form-label">نام و نام خانوادگی:</label>
             <input type="text" name="fullName" id="signup-fullname" class="glass-input" placeholder="مثال: علی نکویی" required autocomplete="name">
         </div>
         <div style="text-align: right; margin-bottom: 15px;">
-            <label class="ex-name-fa" style="margin-bottom: 5px;">شماره موبایل:</label>
+            <label for="signup-phone" class="form-label">شماره موبایل:</label>
             <input type="tel" name="phone" id="signup-phone" class="glass-input" placeholder="09123456789" required autocomplete="tel" dir="ltr">
         </div>
         <div style="text-align: right; margin-bottom: 25px;">
-            <label class="ex-name-fa" style="margin-bottom: 5px;">رمز عبور:</label>
+            <label for="signup-password" class="form-label">رمز عبور:</label>
             <input type="password" name="password" id="signup-password" class="glass-input" placeholder="حداقل ۶ کاراکتر" minlength="6" required autocomplete="new-password" dir="ltr">
         </div>
         <button type="submit" class="save-btn" style="background: var(--accent);">📝 ایجاد حساب کاربری</button>
